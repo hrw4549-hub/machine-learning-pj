@@ -8,7 +8,7 @@
 python -m unittest discover -s tests -v
 ```
 
-> 单模型快速闭环验证请直接运行 `03-ACT/scripts/evaluate.py`（命令见顶层 [README.md](../README.md)）。下文 `audit_handoff.py`、`Run-Task4.ps1` 与 `analyze_reproduction.py` 面向**完整五种子归档包**（需全部 10 个训练权重与原始 `handoff_files.json`）。
+> 单模型快速闭环验证（含官方 60 初态复现）请直接运行 `03-ACT/scripts/evaluate.py`（命令见顶层 [README.md](../README.md) 与 [../03-ACT/README.md](../03-ACT/README.md)；其余 8 个五种子检查点见 Release `v1.0-final` 的 `lift_remaining_5seeds_weights.zip`）。下文 `audit_handoff.py`、`Run-Task4.ps1` 与 `analyze_reproduction.py` 面向**精简前的完整五种子归档交接包**（依赖 `optimization/run_registry.json` 与 `handoff_files.json` 等原始归档结构，直接指向精简版 `03-ACT/` 会提示缺失）。
 
 ## 五种子归档包批处理复验入口
 

@@ -25,11 +25,15 @@
    python -m src.train --config configs/lift_act.json --split train_20 --steps 10000 --output runs/lift20_seed42
    python -m src.train --config configs/lift_act.json --split train_50 --steps 10000 --output runs/lift50_seed42
    ```
-3. **生成 60 个随机初态并评测**（可先通过 `scripts/evaluate.py` 对随包代表性权重做 `test.txt` 闭环复现）：
+3. **官方 60 初态闭环评测**（先由原始 HDF5 生成冻结 `new_test60.txt`，再评测代表性或复训权重；其余 8 个五种子检查点及 `K` 消融所用 `baseline_train50_seed33/step_002000.pt` 见 GitHub Release `v1.0-final` 的 `lift_remaining_5seeds_weights.zip`）：
    ```powershell
-   python scripts/evaluate_randomized.py --generate --count 60 --seed 4242 --purpose holdout60 --output-manifest random_states/holdout60/manifest.json
-   python scripts/evaluate_randomized.py --checkpoint ../weights/lift50_seed11_step10000.pt --initial-states-file random_states/holdout60/manifest.json --output runs/holdout60_eval
-   python scripts/evaluate.py --checkpoint ../weights/lift50_seed11_step10000.pt --split-file splits/test.txt --output runs/test50_new --video
+   python scripts/prepare_optimization_data.py --prepare-splits
+   python scripts/evaluate.py --checkpoint ../weights/lift50_seed11_step10000.pt --dataset inputs/lift_data/data/raw/low_dim_v15.hdf5 --split-file optimization/data/splits/new_test60.txt --output runs/test60_lift50
+   python scripts/evaluate.py --checkpoint ../weights/lift20_seed33_step10000.pt --dataset inputs/lift_data/data/raw/low_dim_v15.hdf5 --split-file optimization/data/splits/new_test60.txt --output runs/test60_lift20
+   ```
+   若需用 `evaluate_randomized.py` 另行采样新随机初态，`--purpose` 可选值为 `development` 或 `sealed_holdout`：
+   ```powershell
+   python scripts/evaluate_randomized.py --generate --count 20 --seed 4242 --purpose sealed_holdout --output-manifest random_states/holdout20/manifest.json
    ```
 
 > **评测指标**：20 Hz `OSC_POSE` 控制下最大 400 步，方块中心高于桌面 4 cm 并连续保持 20 步（1 s）记为成功；完成步数仅统计成功回合。演示视频索引见 [videos/](../videos/)，引用 ACT 论文 [Zhao 等，RSS 2023](https://arxiv.org/abs/2304.13705)。

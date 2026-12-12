@@ -25,6 +25,13 @@
 ## 配对评测记录（`results/`）
 
 - `paired_route_a.json`：Panda 3D 第 150 步重摆 100 局配对对照（50 局选自 `899200–899264`、50 局选自 `877200–877266`，对应报告表 9）：Route A 82k 终态 90%/95% 为 `49% / 27%`（末步均值 `79.26%`），状态等权集成为 `61% / 38%`（`82.80%`），状态学习加权为 **`67% / 43%`（`84.11%`）**。
+  若需从零重跑表 9 配对 100 局回放（当前仅随包附带种子清单，逐局 `.json.gz` 重摆状态由以下命令现场生成后回放）：
+  ```bash
+  python replay_weighted.py --runs weights freeze --scenes /tmp/nr_b1 --boundary 150 --start 899200 --count 50
+  python replay_weighted.py --runs weights freeze --scenes /tmp/nr_b2 --boundary 150 --start 877200 --count 50
+  python replay_weighted.py --runs weights replay --manifest /tmp/nr_b1/cohort.json --output /tmp/nr_b1/replay.json
+  python replay_weighted.py --runs weights replay --manifest /tmp/nr_b2/cohort.json --output /tmp/nr_b2/replay.json
+  ```
 - `blend_paired.json` & `blend_confirmation.json`：两档重摆子集与学习加权配对逐种子明细。
 - [`contact_guard_100/`](contact_guard_100/README.md)（`paired.json`、`protocol.json`、`seeds_by_stratum.json` 与 16 个 `reset*.json.gz` 分片，对应报告表 10）：在剩 150 步（种子 `951000–951463`，8 层步距 64、筛除 39 局不安全重摆后取 100 局）与剩 90 步（种子 `952000–952462`，同规格筛除 39 局后取 100 局）新初态集上复验第 22/34/46 步换推点与风险过滤（收益门槛 `0.12`）：剩 150 步时终态 90%/95% 由同集原学习加权 `73% / 47%`（末步均值 `87.74%`）变为 **`75% / 47%`（`88.05%`）**；剩 90 步时由 `22% / 12%`（`69.44%`）变为 **`20% / 11%`（`72.01%`）**。核对冻结哈希并由 16 个原始分片一键复算汇总的命令（于 `contact_guard_100/` 目录执行）：
 

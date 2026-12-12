@@ -26,6 +26,14 @@ python scripts/eval_2d.py --policy-type act_plus --checkpoint ../../weights/rout
 python scripts/eval_panda.py --policy-type act_plus --checkpoint ../../weights/routeA_v3_82k_seed33_best.pt \
   --proj-mode aligned --servo-mode calibrated --exec-steps 4 \
   --output-json /tmp/rerun_82k_panda20.json --trace-gz /tmp/rerun_82k_panda20_traces.jsonl.gz
+
+# Panda 3D 100 场景配对集（767000–767099，Bash 使用 $(seq 767000 767099)；PowerShell 可用 (767000..767099)）
+python scripts/eval_panda.py --policy-type act_plus --checkpoint ../../weights/routeA_v3_82k_seed33_best.pt \
+  --proj-mode aligned --servo-mode calibrated --exec-steps 4 \
+  --seeds $(seq 767000 767099) \
+  --output-json /tmp/rerun_82k_panda100.json --trace-gz /tmp/rerun_82k_panda100_traces.jsonl.gz
 ```
 
-> `checkpoints/act_dualview_routeA_v3_82k_seed33/config.json` 为原始训练机归档快照（含原机缓存路径）；闭环推理不读取其中的路径，重训时通过 `scripts/train_act_dualview.py` 命令行参数传入本地目录即可。
+> - **关于 58k→82k 续训链路**：`v1/v2`（0→58k）由 `v1.0-datasets` 中的 `routeA_teacher_demos_800`、`routeA_teacher_wrap_recovery_400`、`routeA_dagger_round1/2` 与 `routeA_dualview_hold960` 从零训至 58k（`scripts/train_act_dualview.py`）；`v3`（58k→82k）在此基础上加载第 2/3 轮 DAgger 接管纠偏样本（`scripts/collect_dagger_round.py`）与 `Hold@95.8%` 静止刹车帧继续微调收敛。
+> - **关于 50k 基线复现环境差异**：单视角 `ACT++ v2 (50k)` 原档百局成绩（`78% / 73%`）在原始 Windows PyTorch 2.6.0+cu126 / RTX 4060 环境下录得；在不同 CUDA 硬件或是否关闭 TF32 条件下，该单视角基线存在轻微数值敏感性（如 RTX 4070 Ti SUPER 开启 TF32 约 `72%/69%`、关闭 TF32 约 `81%/77%`），而 `Route A v3 (82k)` 在跨机复现中可逐局完全复现 `93% / 85%`。
+> - **关于训练快照**：`checkpoints/act_dualview_routeA_v3_82k_seed33/config.json` 为原始训练机归档快照（含原机缓存路径）；闭环推理不读取其中的路径，重训时通过 `scripts/train_act_dualview.py` 命令行参数传入本地目录即可。

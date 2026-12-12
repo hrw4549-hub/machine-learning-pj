@@ -4,8 +4,9 @@
 
 - **仓库主页**：[https://github.com/hrw4549-hub/machine-learning-pj](https://github.com/hrw4549-hub/machine-learning-pj)
 - **模型权重与演示视频 Release**：[https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final)
+- **完整数据集 Release**：[https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-datasets](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-datasets)
 
-> **大文件约定**：原始/处理后的 `.hdf5` 数据、`.pt` 模型权重与 `.mp4` 演示录像不进入 Git 提交历史。3 个代表性模型权重与全部 9 段闭环演示录像（`PJ7_demo_videos.zip`）已随 GitHub Release **`v1.0-final`** 发布，校验值见 [`weights/README.md`](weights/README.md) 与 [`videos/README.md`](videos/README.md)。
+> **大文件约定**：受 GitHub 单文件 100 MB 与 Git LFS 免费流量/容量限制，原始/处理后的 `.hdf5`、`.npy`、`.pt` 与 `.mp4` 文件不直接存入 Git 提交历史；**3 个代表性权重与 9 段演示视频**发布于 [`v1.0-final`](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final)，**全部 10 组完整训练与评测数据集**发布于 [`v1.0-datasets`](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-datasets)。各自目录（[`02-Lift数据/data/`](02-Lift数据/data/README.md)、[`05-推T/data/`](05-推T/data/README.md)、[`05-推T/routeA/data/`](05-推T/routeA/data/README.md)）均提供直链与 SHA-256 校验，亦可使用 [`scripts/download_datasets.py`](scripts/download_datasets.py) 一键拉取并还原到对应目录。
 
 ---
 
@@ -16,10 +17,11 @@
 | [`PJ7_Final_Report.pdf`](PJ7_Final_Report.pdf) / `.tex` | 期末正式实验报告（25 页 PDF 与 LaTeX 源码） | — |
 | [`PJ7_答辩PPT.pptx`](PJ7_答辩PPT.pptx) / [`PJ7_讲稿_7min.md`](PJ7_讲稿_7min.md) | 13 页期末答辩演示文稿与 7 分钟讲稿 | — |
 | `01-环境/` | Windows / Ubuntu (WSL) 一键安装脚本、依赖锁文件与 MuJoCo / robosuite / ACT 闭环自检 | [`01-环境/README.md`](01-环境/README.md) |
-| `02-Lift数据/` | Lift 双视角图像数据构建脚本、`train_20` / `train_50` / `valid` / `test` 划分与检查报告 | [`02-Lift数据/README.md`](02-Lift数据/README.md) |
+| `02-Lift数据/` | Lift 双视角图像数据构建脚本、`train_20` / `train_50` / `valid` / `test` 划分、报告与数据集入口（`data/`） | [`02-Lift数据/README.md`](02-Lift数据/README.md) · [`02-Lift数据/data/README.md`](02-Lift数据/data/README.md) |
 | `03-ACT/` | Lift ACT 数据加载、归一化、多种子训练代码（20 / 50 条示范）与五种子训练记录 | [`03-ACT/README.md`](03-ACT/README.md) |
 | `04-Lift评测/` | Lift 固定 60 初态闭环评测、执行长度 `K` 消融、失败归因及双臂随机朝向扩展抓取脚本 | [`04-Lift评测/README.md`](04-Lift评测/README.md) |
-| `05-推T/` | 推 T 基础仿真（`source/`）、ACT++ v2 / Sim-to-Sim 校准、规则扩展对照（`extension/`）与 Route A 双视角 82k（`routeA/`） | [`05-推T/routeA/README.md`](05-推T/routeA/README.md) |
+| `05-推T/` | 推 T 基础仿真（`source/`）、ACT++ v2 缓存与数据（`data/`）、扩展对照（`extension/`）与 Route A 双视角 82k（`routeA/`） | [`05-推T/data/README.md`](05-推T/data/README.md) · [`05-推T/routeA/README.md`](05-推T/routeA/README.md) · [`05-推T/routeA/data/README.md`](05-推T/routeA/data/README.md) |
+| `scripts/` | 跨平台数据集一键拉取、SHA-256 校验与按模块还原脚本 | [`scripts/download_datasets.py`](scripts/download_datasets.py) |
 | `figures/` | 实验报告与答辩 PPT 使用的全部高清实验图表与结构示意图 | — |
 | `weights/` | 3 个代表性 `.pt` 权重说明与 SHA-256 校验清单（文件本体见 Release） | [`weights/README.md`](weights/README.md) |
 | `videos/` | 9 段闭环仿真录像索引与指标口径说明（`PJ7_demo_videos.zip` 见 Release） | [`videos/README.md`](videos/README.md) |
@@ -43,6 +45,23 @@
 | `routeA_v3_82k_seed33_best.pt` | 254.09 MB | `6e82f8c96862f6596002e20b66612a4767acffe3a1f2aaaf4835a18193ca0b55` | 推 T Route A v3 双视角最优权重（82k，100 场景 `hold90=93%` / `final_hold90=85%`） |
 | `lift20_seed33_step10000.pt` | 48.14 MB | `0f7f1334f23983c79ade6021a8661e65fc84af7ce5ede2bdde7510de90cb93e1` | Lift 20 条示范代表性最优权重 |
 | `lift50_seed11_step10000.pt` | 48.14 MB | `b0235ae116c7ae9663cce88941881841b29fb876237971c6da1ad3db4a74eef6` | Lift 50 条示范代表性最优权重 |
+
+---
+
+## Release 完整数据集（`v1.0-datasets`）
+
+全部 10 组数据集（压缩上传合计约 **1.61 GB**，解压还原约 **16.99 GB**）发布于 [`v1.0-datasets` Release](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-datasets)。在仓库根目录运行下面命令即可自动下载、校验 SHA-256 并还原到各自对应目录：
+
+```bash
+# 下载并还原全部数据集（或分别指定 --group lift / pusht / routeA）
+python scripts/download_datasets.py --group all
+```
+
+| 模块 | 资产包（Release） | 上传 / 解压大小 | 目标目录 | 详细索引 |
+| :--- | :--- | :---: | :--- | :--- |
+| Lift | `low_dim_v15.hdf5`、`lift_ph_image128_90demos.hdf5` | 159.66 MB / 159.66 MB | `02-Lift数据/data/` | [`02-Lift数据/data/README.md`](02-Lift数据/data/README.md) |
+| 推 T 基础与缓存 | `pusht.zip`、`pusht_human_corrections.zip`、`pusht_act_plus_caches.zip` | 35.84 MB / 41.74 MB | `05-推T/data/` | [`05-推T/data/README.md`](05-推T/data/README.md) |
+| Route A 双视角（5 组） | `routeA_dualview_hold960.zip`、`routeA_dagger_round1_300.zip`、`routeA_dagger_round2_250.zip`、`routeA_teacher_wrap_recovery_400.zip`、`routeA_teacher_demos_800.zip` | 1.41 GB / 16.80 GB | `05-推T/routeA/data/` | [`05-推T/routeA/data/README.md`](05-推T/routeA/data/README.md) |
 
 > **运行路径提醒**：MuJoCo 与 robosuite 运行路径应全部使用纯英文字符，避免中文目录名导致底层原生库加载异常。在本地复现 `04-Lift评测/` 或 `05-推T/` 时，建议将对应模块复制到纯英文路径下执行。
 

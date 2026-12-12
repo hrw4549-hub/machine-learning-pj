@@ -234,6 +234,15 @@ __marimo__/
 **/logs/
 *.zip
 *.partial
+*.npy
+*.npz
+.dataset_cache/
+02-Lift数据/data/raw/
+02-Lift数据/data/processed/
+05-推T/data/raw/
+05-推T/data/human_corrections/
+05-推T/data/caches/
+05-推T/routeA/data/*/
 work/
 
 # Streamlit

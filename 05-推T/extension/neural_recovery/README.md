@@ -7,6 +7,7 @@
 - `mixture.py` / `alternatives.py` / `train.py`：T 块局部坐标系 24 运动原型聚簇、残差 MLP 与两层 GRU 训练，以及三层 64 维 `StopNet` 停推网络。
 - `recovery_blend.py` / `train_recovery_blend.py` / `replay_weighted.py`：重摆后前 20 步等权集成与第 20 步起三档学习动态加权（`WEIGHTS=(0.5, 0.2, 0.8)`）闭环回放入口。
 - `finish_head.py` / `rescue_head.py`：多时点换推点（第 22/34/46 步）收益与风险过滤网络。
+- `simulator/`：内嵌轻量级 Panda 3D 推 T 物理与重摆仿真器底座（`code/run_precision.py`、`code/simulation_state.py`、`code/protocol.py`、`code/disturbance_portfolio.py` 等）；脚本 `--simulator` 与 `--simulator-package` 参数均已默认指向本地 `./simulator`。
 
 ## 权重清单与 SHA-256
 

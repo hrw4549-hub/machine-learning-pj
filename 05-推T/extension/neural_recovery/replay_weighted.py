@@ -109,7 +109,7 @@ def replay(args, env, rp):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--simulator", type=Path, required=True)
+    parser.add_argument("--simulator", type=Path, default=Path(__file__).resolve().parent / "simulator")
     sub = parser.add_subparsers(dest="action", required=True)
     create = sub.add_parser("freeze")
     create.add_argument("--scenes", type=Path, required=True)

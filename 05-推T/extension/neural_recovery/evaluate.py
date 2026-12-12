@@ -273,7 +273,12 @@ def run(args):
     env, fork, rp = make_simulators()
     selector = None
     if args.candidates:
-        from preview import PhysicsSelector
+        try:
+            from preview import PhysicsSelector
+        except ImportError as exc:
+            raise RuntimeError(
+                "Legacy --candidates physics preview module is not bundled; use --candidates 0 for mixture/recovery checkpoints."
+            ) from exc
 
         selector = PhysicsSelector(fork, rp, args.candidates, refine=args.refine)
     if args.unified_gru:
@@ -336,7 +341,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, required=True)
-    parser.add_argument("--simulator-package", type=Path, required=True)
+    parser.add_argument("--simulator-package", type=Path, default=Path(__file__).resolve().parent / "simulator")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=("validation", "test", *REPLICATION_SPLITS), default="validation")

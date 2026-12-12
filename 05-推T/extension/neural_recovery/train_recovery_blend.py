@@ -20,9 +20,30 @@ SEED = 51129
 def samples(runs, device, excluded=None):
     opener = digest(runs / "directional/step_007000.pt")
     if excluded is None:
-        from train_unified import known_tests
+        try:
+            from train_unified import known_tests
 
-        excluded = known_tests(runs)
+            excluded = known_tests(runs)
+        except ImportError:
+            excluded = set()
+            results_dir = Path(__file__).resolve().parent / "results"
+            if results_dir.is_dir():
+                for res_path in sorted(results_dir.glob("*.json")):
+                    payload = json.loads(res_path.read_text(encoding="utf-8"))
+                    if isinstance(payload, dict):
+                        for key in ("episodes",):
+                            for ep in payload.get(key, []) if isinstance(payload.get(key), list) else []:
+                                if isinstance(ep, dict) and "seed" in ep:
+                                    excluded.add(int(ep["seed"]))
+                        for sect in payload.values():
+                            if isinstance(sect, dict):
+                                for ep in sect.get("episodes", []) if isinstance(sect.get("episodes"), list) else []:
+                                    if isinstance(ep, dict) and "seed" in ep:
+                                        excluded.add(int(ep["seed"]))
+                                if isinstance(sect.get("traces"), dict):
+                                    excluded.update(int(k) for k in sect["traces"].keys() if str(k).isdigit())
+            if not excluded:
+                print("Warning: train_unified is not bundled and --excluded-seeds was not provided; continuing without additional test-seed exclusion.")
     groups = {"train": [], "validation": []}
     seeds = {name: [] for name in ("train", "validation", "unsafe", "no_decision")}
     for boundary, begin in START.items():

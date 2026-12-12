@@ -524,7 +524,7 @@ Route A v3 的 93 个过程 90 成功回合中，85 个满足末 10 步保持条
 在第一阶段脚本对照中（774000--774029），双臂三物体的整局完成率由固定腕部的 6/30 提升至偏航对齐的 30/30（净提升 80 个百分点）。固定腕部组成功抬升的 53/90 件物体均顺利完成放置，全部 37 件失败均发生在未能有效抬起阶段；按接近前物体短边与固定夹爪闭合方向的最小夹角分档统计，固定腕部在 \(30^\circ\) 以下成功 30/30、\(30^\circ\) 至 \(60^\circ\) 降至 23/29，超过 \(60^\circ\) 时降至 0/31 全部失败，偏航对齐后最难的 31 件全部成功。在第二阶段，基于对齐示范由脚本转向神经网络训练的 State-ACT 在完全独立于训练/验证集的 30 个测试初态（855200--855229）上取得 30/30 局、90/90 件物体全部成功（全部满足 35 mm 平面放置容差），90 件物体平均放置误差 7.02 mm（中位数 7.06 mm，最大 14.65 mm；同批初态脚本专家为均值 2.88 mm、中位数 2.94 mm、最大 4.11 mm），既表明动作分块神经策略完整接管了偏航对齐抓取与搬运控制，也定量刻画了端到端神经策略相对脚本专家约 4 mm 的跟踪精度余量。\record{6}
 
 \tightsubsection{扩展二：推 T 重摆扰动恢复与换推点接触修正}\label{sec:res-ext2}
-在 42 局开发场景（含 16 局第 150 步重摆）中，单残差 MLP 在重摆子集的 90\%/95\% 终态保持为 9/16 与 3/16，单 GRU 为 6/16 与 5/16，等权集成加停推则升至 11/16 与 7/16（全集 42 局 95\% 达 18 局）。在此基础上，表~\ref{tab:reset-recovery} 进一步汇报在 100 个独立配对场景（由两批筛选后的有效重摆测试集拼接而成（筛除第 150 步不满足无干涉有效重摆条件的场景，其中 50 局选自 899200--899264、50 局选自 877200--877266））上的严格第 150 步重摆对照：各方案前 150 步共用完全一致的开场轨迹，第 150 步将 T 块重置回初始位置与朝向并保持推杆当前位置，随后分别以剩余 150 步执行闭环恢复。\record{8}
+在 42 局开发场景（含 16 局第 150 步重摆）中，单残差 MLP 在重摆子集的 90\%/95\% 终态保持为 9/16 与 3/16，单 GRU 为 6/16 与 5/16，等权集成加停推则升至 11/16 与 7/16（全集 42 局 95\% 达 18 局）。在此基础上，表~\ref{tab:reset-recovery} 进一步汇报在 100 个独立配对场景（由两批筛选后的有效重摆测试集拼接而成——筛除第 150 步不满足无干涉有效重摆条件的场景，其中 50 局选自 899200--899264、50 局选自 877200--877266）上的严格第 150 步重摆对照：各方案前 150 步共用完全一致的开场轨迹，第 150 步将 T 块重置回初始位置与朝向并保持推杆当前位置，随后分别以剩余 150 步执行闭环恢复。\record{8}
 
 \begin{table}[H]
     \centering\small
@@ -792,9 +792,9 @@ R2 & \path{code/task3_act/configs/lift_act.json}、\path{code/task3_act/splits/}
 R3 & \path{code/task5_pusht/docs/}、\path{code/task5_pusht/evidence/} & ACT/ACT++ 25k/50k 评测证据、保持监督配置、底层伺服诊断与基准种子摘要。\\
 R4 & \path{code/task5_pusht/routeA/checkpoints/}、\path{code/task5_pusht/routeA/evidence/} & Route A v3（82k）网络与归一化配置、开发集选模记录及 2D 50 / Panda 20 / Panda 100 评测证据。\\
 R5 & \path{code/task5_pusht/source/}、\path{code/task5_pusht/routeA/src/}、\path{code/task5_pusht/routeA/scripts/} & Panda 推 T 仿真底座、连续保持窗口计算、双视角观测构造与闭环评测实现。\\
-R6 & \path{code/task4_eval/advanced/}、\path{code/task4_eval/advanced/results/} & 三方块可行性验证、双臂随机朝向脚本与 State-ACT 扩展抓取结果。\\
+R6 & \path{code/task4_eval/advanced/}（含 \path{learned/} 与 \path{results/}） & 三方块可行性验证、双臂随机朝向脚本与 State-ACT 扩展抓取结果。\\
 R7 & \path{code/task5_pusht/extension/cleaning/results/2026-11-30/} & 264 条短推分支标签审计与 30 初态清洗开发对照结果。\\
-R8 & \path{code/task5_pusht/extension/}（含 \path{contact/}、\path{stall/}、\path{disturbance/}、\path{recontact/} 等） & Panda 100 初态规则对照（guard/continuation）、第 150 步重摆恢复与换推点拓展结果。\\
+R8 & \path{code/task5_pusht/extension/}（含 \path{neural_recovery/}、\path{contact/}、\path{stall/}、\path{disturbance/}、\path{recontact/} 等） & Panda 100 初态规则对照（guard/continuation）、第 150 步重摆恢复与换推点拓展结果。\\
 R9 & \path{code/weights/}、\path{code/environment/verified-example/} & 主要模型权重、SHA-256 校验清单与环境闭环验证示例。\\
 R10 & \path{figures/}、\path{videos/} & 报告插图与各任务代表性闭环演示视频。\\
 \end{longtable}

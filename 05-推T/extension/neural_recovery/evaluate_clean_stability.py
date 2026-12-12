@@ -178,7 +178,7 @@ def run(args, manifest_hash):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--simulator", type=Path, required=True)
+    parser.add_argument("--simulator", type=Path, default=Path(__file__).resolve().parent / "simulator")
     parser.add_argument("--peer", type=Path, required=True)
     parser.add_argument("--route-a", type=Path, required=True)
     parser.add_argument("--gru", type=Path, required=True)

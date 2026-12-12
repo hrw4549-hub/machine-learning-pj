@@ -106,7 +106,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--simulator-package", type=Path, required=True)
+    parser.add_argument("--simulator-package", type=Path, default=Path(__file__).resolve().parent / "simulator")
     parser.add_argument("--boundary", type=int, choices=tuple(START), required=True)
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--shard", type=int, default=0)

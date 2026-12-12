@@ -232,7 +232,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="Show planned commands only; no wait, GPU or outcome reads")
     parser.add_argument("--wait-launcher", type=Path, help="Receipt for the existing launcher to wait for; never relaunches it")
     parser.add_argument("--review-existing-replay", action="store_true", help="Pass explicit outcome-only review to the demo step; no replay rerun")
-    parser.add_argument("--output", type=Path, default=Path("C:/Users/legion/Desktop/PJ7_Task3_Optimized.zip"))
+    parser.add_argument("--output", type=Path, default=Path("delivery/PJ7_Task3_Optimized.zip"))
     args = parser.parse_args(argv)
     root, output = args.root.resolve(), args.output.resolve()
     if output.suffix.lower() != ".zip":

@@ -216,7 +216,7 @@ def main() -> None:
     manifest_files = []
     total_bytes = 0
     for p in sorted(ROOT.rglob("*")):
-        if not p.is_file() or p.name == "manifest.json":
+        if not p.is_file() or p == ROOT / "manifest.json":
             continue
         if "__pycache__" in p.parts:
             continue

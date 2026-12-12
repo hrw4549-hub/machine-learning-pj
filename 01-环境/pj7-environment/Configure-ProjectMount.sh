@@ -14,5 +14,5 @@ if ! grep -Fq "$escaped_source $escaped_target drvfs " /etc/fstab; then
   cp -a /etc/fstab /etc/fstab.pj7-backup
   printf '\n%s %s drvfs defaults,nofail 0 0\n' "$escaped_source" "$escaped_target" >> /etc/fstab
 fi
-test -d "$mount_dir/pj7-environment"
+test -d "$mount_dir/code/environment" || test -d "$mount_dir/01-环境/pj7-environment" || test -d "$mount_dir/pj7-environment"
 echo "Project mount configured at $mount_dir."

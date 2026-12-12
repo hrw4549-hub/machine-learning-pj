@@ -98,3 +98,5 @@ python scripts/eval_panda.py \
   --proj-mode aligned --servo-mode calibrated --exec-steps 4 \
   --output-json /tmp/rerun_82k_panda20.json --trace-gz /tmp/rerun_82k_panda20_traces.jsonl.gz
 ```
+
+> **关于训练快照路径说明**：`checkpoints/act_dualview_routeA_v3_82k_seed33/config.json` 为原始训练机上的归档快照，记录了原训练环境的缓存路径（如 `/home/asdfj/cache_routeA/...` 与 `/mnt/project/...`）。闭环推理与 `eval_2d.py` / `eval_panda.py` 评测不读取这些训练路径；如需重训，请通过 `scripts/train_act_dualview.py` 的命令行参数传入本地数据与输出目录。

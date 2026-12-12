@@ -1,5 +1,5 @@
 {
-  "bundle": "PJ7_Task5_RouteA_82k_Delivery",
+  "bundle": "routeA",
   "2d_test_seeds_count": 50,
   "panda20_test_seeds_count": 20,
   "panda100_test_seeds_count": 100,
@@ -179,19 +179,19 @@
     }
   },
   "videos": {
-    "panda_routeA_82k_753000.mp4": {
+    "routeA_v3_fail_753000.mp4": {
       "bytes": 1271473,
       "sha256": "9ac97278dc81c671b38aa8e6d9c23ee4f477339b1e46ca5bb63270d0204f3f7f"
     },
-    "panda_routeA_82k_753001.mp4": {
+    "routeA_v3_success_753001.mp4": {
       "bytes": 664858,
       "sha256": "cdad78b3dfdd82b9fc6b525f92d9a6fbe3e4883870c1b88962179fd9d0e31a4b"
     },
-    "panda_routeA_82k_753006.mp4": {
+    "routeA_v3_success_753006.mp4": {
       "bytes": 1168769,
       "sha256": "eb0a9084513a0df2bf75986b27a212236943c105b3f9f6fa6a2db7723a674eae"
     },
-    "panda_routeA_82k_753018.mp4": {
+    "routeA_v3_success_753018.mp4": {
       "bytes": 822500,
       "sha256": "50761f49505cb4c29a354665b4ad28d108d11d2bd8e6d959fceef30348ab0290"
     }

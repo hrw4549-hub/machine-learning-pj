@@ -1,10 +1,14 @@
 # Panda 推 T 后续实验
 
-实验从队友的 Task 5 原版仿真和 Improved Delivery 的 50k ACT++ v2 继续。具体分组、选择与计分规则见 [PROTOCOL.md](PROTOCOL.md)。
+> **合包目录说明**：本目录已并入统一提交包结构（原 `PJ7_Task5` 与 `PJ7_Task5_Improved_Delivery` 的 `source/` 与 `src/` 已合并至上级目录 `../`）：
+> - **报告扩展二主实验（神经网络重摆恢复与多时点换推点）**：见 [neural_recovery/README.md](neural_recovery/README.md)，已内置 `MLP+GRU`、风险过滤头权重及轻量仿真底座 `./simulator`。
+> - **先导 50k 规则基线实验（`evaluate.py`、`guard/`、`stall/` 等）**：实验从 50k ACT++ v2（SHA-256 核验）继续；其 `best.pt`（`45b9d1d4...`）可按 [../../weights/README.md](../../weights/README.md) 从 GitHub Release `v1.0-final` 获取。
 
-## 运行
+具体分组、选择与计分规则见 [PROTOCOL.md](PROTOCOL.md)。
 
-将 `PJ7_Task5.zip` 解包，使 `PJ7_Task5/` 和 `PJ7_Task5_Improved_Delivery/` 位于同一父目录下。评测直接加载第二份包的 `src/` 和 `best.pt`，并由它导入第一份包里的 `code/source/robosuite_pusht.py` 与两个 MuJoCo XML 文件。目录入口和 Python 环境建议使用英文路径。程序核对 50k 权重的 SHA-256。两份原始交付可以只读。
+## 运行（50k 规则对照入口）
+
+在当前合包结构中，上级目录 `../` 已同时包含 `source/robosuite_pusht.py`（及 MuJoCo XML）与 `src/`；若需按原始分包结构复现，可将 50k 权重放入 `--upstream` 指向的上游目录（或令早期独立分包 `PJ7_Task5/` 与 `PJ7_Task5_Improved_Delivery/` 位于同一父目录）。目录入口和 Python 环境建议使用英文路径，程序将核对 50k 权重的 SHA-256。
 
 本机采用第四部分的现有环境。核心依赖为 Python 3.9.21、torch 2.6.0+cu126、torchvision 0.21.0+cu126、robosuite 1.5.1、MuJoCo 3.2.7、NumPy 1.26.4、SciPy 1.13.1 和 OpenCV 4.11.0.86。此入口仅运行 Panda，无需二维 gym-pusht、Diffusion Policy 或训练数据。GPU 仅用于策略推理。
 

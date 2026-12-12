@@ -20,9 +20,11 @@
 | `scripts/evaluate.py` | 从固定示范初态恢复的闭环评测及视频 |
 | `scripts/plot_training.py` | 从真实 CSV 绘制 PNG/PDF 曲线 |
 | `vendor/act` | 官方原始源码及 MIT 许可，提交 `742c753c0d4a5d87076c8f69e5628c79a8cc5488` |
-| `docs/attachment_audit.md` | 附件内容、哈希、划分和控制接口核验 |
-| `docs/source_notes.md` | 官方来源、课件要求、适配差异 |
-| `docs/AI与贡献说明.md` | AI 辅助记录及需由本人核对的贡献归属 |
+| `splits/` | `train_20.txt`、`train_50.txt`、`valid.txt`、`test.txt` 轨迹划分与 `lift_ph_seed42.json` 测试初态 |
+| `results/` | 多种子训练与闭环汇总表（`seed_metrics.csv`、`paired_seed_metrics.csv`、`model_registry.csv`、`run_registry.json`） |
+| `tests/` | 训练配置与流水线单元测试 |
+
+> **目录精简说明**：交接打包时原 `docs/` 过程文档（`attachment_audit.md`、`source_notes.md`、`evaluation_handoff.md`、`AI与贡献说明.md`）已汇总精简入顶层 [公共报告.pdf](../公共报告.pdf) 与 [README.md](../README.md)，当前 `03-ACT/` 目录下不再保留 `docs/`。
 
 第一轮完整交接包包含源码、配置、数据、实验记录及 best/last 权重。第二轮优化包保留闭环验证选中的正式权重和筛选权重，不包含用于续训的 last.pt；可按记录配置重新训练。两个完整包均无需重新 clone ACT 或解压数据，虚拟环境和下载缓存不随包复制。若只收到源码，可使用下文 `prepare_inputs.py` 从原附件准备；请一并保留两个原始附件和补充的 `DATA_README.md`，保留完整来源链。
 
@@ -125,7 +127,7 @@ ACT-small 使用 hidden 128、FFN 512、4 heads、2 层观测 encoder、2 层 CV
   --split-file inputs/lift_data/splits/test.txt --output runs/test50_new --video
 ```
 
-默认最大 400 步，方块中心严格高于桌面 4 cm 并连续保持 1 秒（20 Hz 下 20 步）记为成功；从开始到持续成功达成的执行步数仅对成功回合统计，失败/超时单列。评测保存完整协议、逐回合数据、轨迹与可选 MP4，详细字段见 `docs/evaluation_handoff.md`。该测试是从留出示范保存的初态恢复，不能声称覆盖任意随机物体位置。
+默认最大 400 步，方块中心严格高于桌面 4 cm 并连续保持 1 秒（20 Hz 下 20 步）记为成功；从开始到持续成功达成的执行步数仅对成功回合统计，失败/超时单列。评测保存完整协议、逐回合数据、轨迹与可选 MP4。该测试是从留出示范保存的初态恢复，不能声称覆盖任意随机物体位置。
 
 `--execution-horizon` 表示每次预测后执行多少步再观察，须不超过预测块 K；时间集成 `--temporal-ensemble` 要求执行长度为 1，并每步重预测。更改执行长度应作为单独比较并保存完整设置，不能悄悄改变演示标准。PushT 不在此次任务 3 的已交付训练范围中。
 
@@ -133,4 +135,4 @@ ACT-small 使用 hidden 128、FFN 512、4 heads、2 层观测 encoder、2 层 CV
 
 保留原始训练 CSV、配置、best/last 权重、数据与划分哈希、评测协议及成功/失败案例。成员贡献与 AI 说明见顶层 [README.md](../README.md)（原过程文件 `docs/AI与贡献说明.md` 已合并整理）。
 
-引用 ACT 论文 [Zhao 等，RSS 2023](https://arxiv.org/abs/2304.13705)、[ACT 官方代码](https://github.com/tonyzhaozh/act)、[robomimic 数据](https://robomimic.github.io/docs/datasets/robomimic_v0.1.html) 与 [robosuite](https://robosuite.ai/)；保留 `vendor/act/LICENSE`，说明 ImageNet 预训练与 ACT-small 结构调整。细节与原始证据见 `docs/source_notes.md`。
+引用 ACT 论文 [Zhao 等，RSS 2023](https://arxiv.org/abs/2304.13705)、[ACT 官方代码](https://github.com/tonyzhaozh/act)、[robomimic 数据](https://robomimic.github.io/docs/datasets/robomimic_v0.1.html) 与 [robosuite](https://robosuite.ai/)；保留 `vendor/act/LICENSE`，说明 ImageNet 预训练与 ACT-small 结构调整，细节与对比汇总见顶层 [公共报告.pdf](../公共报告.pdf)。

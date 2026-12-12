@@ -171,7 +171,7 @@ ACT++ v2 早期推 T 配置使用公开 Push-T 数据~\cite{pusht}，划分为 1
         Panda 3D & 各配置分别报告 & 20 场景；753000--753019 \\
         Panda 3D 配对对照 & 50k 基线、规则方案及 Route A & 100 场景；767000--767099 \\
         双臂三物体（扩展一） & 脚本对照与 State-ACT & 脚本 30 初态 774000--774029（另含 10 局三方块）；State-ACT 独立 30 初态 855200--855229 \\
-        推 T 抗重摆与换推点（扩展二） & Route A 82k 与状态集成 / 换推点 & 第 150 步重摆 100 局（899200--899264 与 877200--877266 各 50 局）；换推点另采 150/90 步各 100 新初态 \\
+        推 T 抗重摆与换推点（扩展二） & Route A 82k 与状态集成 / 换推点 & 第 150 步重摆 100 局（899200--899264 与 877200--877266 各 50 局）；换推点另采 150/90 步各 100 新初态（951000--951463 与 952000--952462） \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -542,7 +542,7 @@ Route A v3 的 93 个过程 90 成功回合中，85 个满足末 10 步保持条
 
 第 150 步重摆后，状态输入学习加权版取得 67\% 的 90\% 终态达标率与 43\% 的 95\% 终态达标率，较等权集成再提高 6 与 5 个百分点，较双视角 Route A v3 提高 18 与 16 个百分点。这一差异源自状态输入版在重摆后可直接读取 T 块精确位姿、训练数据包含 309 局重摆恢复样本且采用每 2 步重规划，而图像输入 82k 模型需从图像重新估计方向并每 4 步重规划；而在另外 100 局无重摆场景中，82k 与状态输入等权版均在 74 局保持 95\% 终态覆盖率，说明无突发大扰动时规范化视觉路线已与精确状态策略持平并更便于实机视觉迁移。\record{8}
 
-围绕重摆后接触修正，团队先在 32 局（剩 150 步）验证了近目标收尾步长调整与停推，95\% 终态反而由 16/32 降至 12/32，定位到问题多出现在进入微调区前的初期接触停滞；于是将换推点判断前移至重摆后第 22、34、46 步并叠加风险过滤网络。为验证该机制在不同场景下的泛化增益，表~\ref{tab:contact-switch} 分别在另行采样的 100 局（剩 150 步）与 100 局（剩 90 步）独立新初态上与同集“原学习加权”基线配对复验——因采用独立新场景集合，表~\ref{tab:contact-switch} 中剩 150 步基线读数（73\% / 47\% / 87.74\%）与表~\ref{tab:reset-recovery} 集合（67\% / 43\% / 84.11\%）存在场景基准差异，换推点增益均须相对同集基线解读。图~\ref{fig:reset-recovery-bars} 对照了表~\ref{tab:reset-recovery} 与表~\ref{tab:contact-switch} 的关键指标分布。\record{8}
+围绕重摆后接触修正，团队先在 32 局（剩 150 步）验证了近目标收尾步长调整与停推，95\% 终态反而由 16/32 降至 12/32，定位到问题多出现在进入微调区前的初期接触停滞；于是将换推点判断前移至重摆后第 22、34、46 步并叠加风险过滤网络。为验证该机制在不同场景下的泛化增益，表~\ref{tab:contact-switch} 分别在另行分层采样的 100 局（剩 150 步，种子 951000--951463，8 层步距 64、筛除 39 局不安全重摆）与 100 局（剩 90 步，种子 952000--952462，同规格筛除 39 局）独立新初态上与同集“原学习加权”基线配对复验——因采用独立新场景集合，表~\ref{tab:contact-switch} 中剩 150 步基线读数（73\% / 47\% / 87.74\%）与表~\ref{tab:reset-recovery} 集合（67\% / 43\% / 84.11\%）存在场景基准差异，换推点增益均须相对同集基线解读。图~\ref{fig:reset-recovery-bars} 对照了表~\ref{tab:reset-recovery} 与表~\ref{tab:contact-switch} 的关键指标分布。\record{8}
 
 \begin{table}[H]
     \centering\small
@@ -794,7 +794,7 @@ R4 & \path{code/task5_pusht/routeA/checkpoints/}、\path{code/task5_pusht/routeA
 R5 & \path{code/task5_pusht/source/}、\path{code/task5_pusht/routeA/src/}、\path{code/task5_pusht/routeA/scripts/} & Panda 推 T 仿真底座、连续保持窗口计算、双视角观测构造与闭环评测实现。\\
 R6 & \path{code/task4_eval/advanced/}（含 \path{learned/} 与 \path{results/}） & 三方块可行性验证、双臂随机朝向脚本与 State-ACT 扩展抓取结果。\\
 R7 & \path{code/task5_pusht/extension/cleaning/results/2026-11-30/} & 264 条短推分支标签审计与 30 初态清洗开发对照结果。\\
-R8 & \path{code/task5_pusht/extension/}（含 \path{neural_recovery/}、\path{contact/}、\path{stall/}、\path{disturbance/}、\path{recontact/} 等） & Panda 100 初态规则对照（guard/continuation）、第 150 步重摆恢复与换推点拓展结果。\\
+R8 & \path{code/task5_pusht/extension/}（含 \path{neural_recovery/}、\path{neural_recovery/contact_guard_100/}、\path{contact/}、\path{stall/}、\path{disturbance/}、\path{recontact/} 等） & Panda 100 初态规则对照（guard/continuation）、第 150 步重摆恢复与换推点拓展结果。\\
 R9 & \path{code/weights/}、\path{code/environment/verified-example/} & 主要模型权重、SHA-256 校验清单与环境闭环验证示例。\\
 R10 & \path{figures/}、\path{videos/} & 报告插图与各任务代表性闭环演示视频。\\
 \end{longtable}

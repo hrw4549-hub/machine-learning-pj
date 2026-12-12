@@ -1,0 +1,17 @@
+<mujoco model="pusht_tee">
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="bar" type="box" group="0" size="0.05390625 0.0134765625 0.012"
+              pos="0 -0.0134765625 0" rgba="0.44 0.50 0.56 1"
+              density="420" friction="0.25 0.001 0.0001" solref="0.01 1"/>
+        <geom name="stem" type="box" group="0" size="0.0134765625 0.0404296875 0.012"
+              pos="0 -0.0673828125 0" rgba="0.44 0.50 0.56 1"
+              density="420" friction="0.25 0.001 0.0001" solref="0.01 1"/>
+      </body>
+      <site name="bottom_site" pos="0 0 -0.012" size="0.001" rgba="0 0 0 0"/>
+      <site name="top_site" pos="0 0 0.012" size="0.001" rgba="0 0 0 0"/>
+      <site name="horizontal_radius_site" pos="0.112 0 0" size="0.001" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

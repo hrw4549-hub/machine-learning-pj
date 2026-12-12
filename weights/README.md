@@ -27,6 +27,14 @@ Get-FileHash -Algorithm SHA256 .\lift20_seed33_step10000.pt
 Get-FileHash -Algorithm SHA256 .\lift50_seed11_step10000.pt
 ```
 
+## 模型来源与上游依赖版本
+
+- **自研与本地训练来源**：`ACT++ v2 (50k)` 与 `Route A v3 (82k)` 均在本机从头/按阶段续训得到，不使用任何第三方端到端 Push-T 策略权重初始化或替代最终交付模型；其中 `ResNet-18` 视觉主干使用 `torchvision` 官方 `ImageNet1K_V1` 预训练权重初始化后全网络参与更新。
+- **核心上游框架与环境版本**：
+  - ACT（Zhao et al., RSS 2023, [arXiv:2304.13705](https://arxiv.org/abs/2304.13705)，固定上游提交 `742c753c0d4a5d87076c8f69e5628c79a8cc5488`）
+  - Diffusion Policy & 公开 Push-T 数据集（Chi et al., RSS 2023）；`act-pusht` 参考实现（`53dddff`）
+  - 仿真与物理引擎：`gym-pusht`（`0.1.6`）、`Pymunk`（`6.11.1`）、`robosuite`（`1.5.1`）、`MuJoCo`（`3.2.7`）
+
 ## 大小提示与线上备份（GitHub Release）
 
 本提交包已随对应目录附带全部轻量权重及主线代表性权重；若需通过 GitHub 仓库线上拉取或校验，可从 Release 页面下载全部 `.pt` 权重与视频打包文件（Git 仓库主分支已按 `.gitignore` 规则过滤大体积 `.pt` 文件）：

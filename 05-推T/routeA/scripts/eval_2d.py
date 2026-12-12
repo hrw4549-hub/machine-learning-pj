@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT))
 
 from src.eval_common import evaluate_2d_policy
 from src.models.act_plus import ACTPlus, ACTPlusPolicy
-from src.models.diffusion_policy import DiffusionPushTInference, DiffusionPushTPolicy
 
 
 def main() -> None:
@@ -58,6 +57,8 @@ def main() -> None:
             action_mode=act_mode,
         )
     else:
+        from src.models.diffusion_policy import DiffusionPushTInference, DiffusionPushTPolicy
+
         model = DiffusionPushTPolicy(
             obs_horizon=2, pred_horizon=16, keypoint_channels=64,
             num_train_timesteps=100, num_inference_steps=args.ddim_steps,

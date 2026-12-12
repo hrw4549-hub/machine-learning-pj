@@ -19,7 +19,6 @@ sys.path.insert(0, str(ROOT))
 
 from src.eval_common import classify_episode, coverage_metrics, summarize_rows
 from src.models.act_plus import ACTPlus, ACTPlusPolicy
-from src.models.diffusion_policy import DiffusionPushTInference, DiffusionPushTPolicy
 from src.panda_env import CalibratedPandaPushT, rp
 
 
@@ -49,6 +48,8 @@ def load_policy(args, device: torch.device):
             action_mode=act_mode,
         )
     if args.policy_type == "diffusion":
+        from src.models.diffusion_policy import DiffusionPushTInference, DiffusionPushTPolicy
+
         model = DiffusionPushTPolicy(
             obs_horizon=2, pred_horizon=16, keypoint_channels=64,
             num_train_timesteps=100, num_inference_steps=args.ddim_steps,

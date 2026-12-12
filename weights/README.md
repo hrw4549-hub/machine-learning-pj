@@ -33,4 +33,4 @@ Get-FileHash -Algorithm SHA256 .\lift50_seed11_step10000.pt
 
 - **GitHub 仓库主页**：[https://github.com/hrw4549-hub/machine-learning-pj](https://github.com/hrw4549-hub/machine-learning-pj)
 - **Release 下载地址（`v1.0-final`）**：[https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final)
-- **扩展神经网络权重打包（`extension_neural_weights.zip`，8.29 MB）**：包含上述 `State-ACT`（`step_006500.pt`、`config.json`）及扩展二全部 5 个 `.pt` 权重，SHA-256 `9bee8a15c277778d0b2417b079e25b3e041492d95f537b7cf036c0048df6aba2`，按内部路径映射解压至 `04-Lift评测/` 与 `05-推T/` 对应目录即可使用。
+- **扩展神经网络权重打包（`extension_neural_weights.zip`，16.55 MB）**：包含上述 `State-ACT`（`step_006500.pt`、`config.json`）、扩展二 `neural_recovery/` 全部 5 个 `.pt` 权重以及 `contact_guard_100/` 权重与 `windows.npz`，SHA-256 `9c3f99711ceddad19ca384cd19aaa02c8e609f6fea0dff821830155f48b1f04c`，按内部路径映射解压至 `04-Lift评测/` 与 `05-推T/` 对应目录即可使用。

@@ -18,3 +18,6 @@ robosuite==1.5.1
 mujoco==3.2.7
 imageio>=2.31
 imageio-ffmpeg>=0.4.9
+diffusers>=0.27
+zarr>=2.16
+scipy>=1.11

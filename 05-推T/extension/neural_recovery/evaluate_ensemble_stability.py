@@ -17,9 +17,17 @@ CHECKPOINTS = {"mlp_mixture/step_012000.pt": "03b0e2fe757bb07c448f2370e86dfef9dd
                "stop/stop.pt": "945efc9bfaea9133f71fea9e7b0f7d6a86f3fa1e7e0a6c46a48482c81e754294"}
 
 
+def resolve_weight(runs: Path, rel: str) -> Path:
+    for base in (runs, runs / "weights"):
+        for cand in (base / rel, base / rel.replace("/", "_"), base / Path(rel).name):
+            if cand.exists():
+                return cand
+    return runs / rel
+
+
 class EnsembleActions:
     def __init__(self, runs):
-        mlp, gru, stop = (runs / path for path in CHECKPOINTS)
+        mlp, gru, stop = (resolve_weight(runs, path) for path in CHECKPOINTS)
         self.policy = Policy(mlp, 2, stop_checkpoint=stop, second_checkpoint=gru)
 
     def reset(self, env, rp, seed):
@@ -45,7 +53,7 @@ def lock_protocol(args, read, write_json):
     files.update({p.name: p for p in source.glob("robosuite_assets/*.xml")})
     if any(digest(path) != prior["sources_sha256"][name] for name, path in files.items()):
         raise ValueError("A shared simulator or evaluator source changed.")
-    weights = {name: digest(args.output.parent / name) for name in CHECKPOINTS}
+    weights = {name: digest(resolve_weight(args.output.parent, name)) for name in CHECKPOINTS}
     if weights != CHECKPOINTS:
         raise ValueError("The ensemble differs from the 91/79/91/74 historical run.")
     sources = {name: digest(Path(sys.modules[name].__file__))

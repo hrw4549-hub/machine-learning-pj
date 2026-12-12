@@ -7,7 +7,7 @@ import torch
 from torch import nn
 
 from evaluate import Policy
-from evaluate_ensemble_stability import CHECKPOINTS
+from evaluate_ensemble_stability import CHECKPOINTS, resolve_weight
 from mixture import StopNet, inputs
 
 DECISION_STEP = 20
@@ -18,7 +18,7 @@ PROFILES = {"margin025": .025, "margin06": .06}
 
 
 def make_base(runs: Path):
-    mlp, gru, stop = (runs / name for name in CHECKPOINTS)
+    mlp, gru, stop = (resolve_weight(runs, name) for name in CHECKPOINTS)
     return Policy(mlp, 2, stop_checkpoint=stop, second_checkpoint=gru)
 
 

@@ -9,7 +9,7 @@ import torch
 
 from evaluate import Policy, STEPS, run_episode, summarize
 from evaluate_clean_stability import digest
-from evaluate_ensemble_stability import CHECKPOINTS
+from evaluate_ensemble_stability import CHECKPOINTS, resolve_weight
 from recovery_blend import PROFILES, RecoveryBlend, head, make_base
 
 OPENER = "directional/step_007000.pt"
@@ -25,7 +25,7 @@ def freeze(args, env, rp):
     manifest = args.scenes / "cohort.json"
     if manifest.exists():
         raise FileExistsError(manifest)
-    checkpoint = args.runs / OPENER
+    checkpoint = resolve_weight(args.runs, OPENER)
     opener = Policy(checkpoint, 2)
     accepted, rejected = [], []
     for seed in range(args.start, args.start + 4 * args.count + 100):
@@ -63,7 +63,7 @@ def replay(args, env, rp):
     boundary = int(manifest["boundary"])
     if not 0 < boundary < STEPS:
         raise ValueError("The reset must occur inside the episode.")
-    if manifest["checkpoint_sha256"] != digest(args.runs / OPENER) or manifest["execute"] != 2:
+    if manifest["checkpoint_sha256"] != digest(resolve_weight(args.runs, OPENER)) or manifest["execute"] != 2:
         raise ValueError("Wrong opening checkpoint or execution setting.")
     seeds = manifest["accepted"]
     if not seeds or len(set(seeds)) != len(seeds):
@@ -71,9 +71,9 @@ def replay(args, env, rp):
     seeds = seeds[:args.limit][args.shard::args.shards]
     if not seeds:
         raise ValueError("Empty evaluation shard.")
-    if {name: digest(args.runs / name) for name in CHECKPOINTS} != CHECKPOINTS:
+    if {name: digest(resolve_weight(args.runs, name)) for name in CHECKPOINTS} != CHECKPOINTS:
         raise ValueError("The ensemble weights have changed.")
-    path = args.runs / "blend/head.pt"
+    path = resolve_weight(args.runs, "blend/head.pt")
     payload = torch.load(path, map_location="cpu", weights_only=True)
     if payload["models_sha256"] != CHECKPOINTS:
         raise ValueError("The learned head requires different ensemble weights.")

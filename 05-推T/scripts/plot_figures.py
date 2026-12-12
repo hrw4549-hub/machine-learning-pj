@@ -17,7 +17,11 @@ sys.path.insert(0, str(ROOT))
 
 from src.eval_common import classify_episode
 
-BASELINE_EVIDENCE = ROOT.parent / "PJ7_Task5" / "evidence"
+BASELINE_EVIDENCE = (
+    ROOT / "evidence" / "baseline"
+    if (ROOT / "evidence" / "baseline").is_dir()
+    else ROOT.parent / "PJ7_Task5" / "evidence"
+)
 RESULTS_DIR = ROOT / "results"
 FIG_DIR = ROOT / "figures"
 

@@ -4,17 +4,18 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$prefix = @'
+$workRoot = if ($env:PJ7_WORK_ROOT) { $env:PJ7_WORK_ROOT } else { '/tmp/pj7' }
+$prefix = @"
 set -e
-source /home/lenovo/pj7/envs/act-pusht/bin/activate
-cd /mnt/d/PJ7/Task5-PushT
+source $workRoot/envs/act-pusht/bin/activate
+cd "$PSScriptRoot/.."
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 HF_HUB_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 
-'@
+"@
 $root = Join-Path $PSScriptRoot 'runs/reference_recipe_20261129'
 switch ($Mode) {
     'Check' {
-        $sourceLast = '/home/lenovo/pj7/runs/act_pusht_reference_seed0_20261129_40k/train_metrics.csv'
+        $sourceLast = "$workRoot/runs/act_pusht_reference_seed0_20261129_40k/train_metrics.csv"
         $sourceMarker = Join-Path $PSScriptRoot '../act-pusht-main/outputs/local_20261129/train_seed0_40k/completed.json'
         if (Test-Path -LiteralPath $sourceMarker) {
             Get-Content -LiteralPath $sourceMarker -Raw

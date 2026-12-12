@@ -18,3 +18,5 @@ packaging==24.2
 ipython==8.37.0
 tqdm==4.67.1
 dm-control==1.0.27
+imageio>=2.31
+imageio-ffmpeg>=0.4.9

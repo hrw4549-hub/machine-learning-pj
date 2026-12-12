@@ -85,9 +85,14 @@ def main() -> None:
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
-    dev_seeds = json.loads(
-        (ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json").read_text(encoding="utf-8")
-    )["seeds"]
+    dev_seeds_path = next(
+        (p for p in (
+            ROOT.parent / "evidence" / "baseline" / "development_seeds.json",
+            ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json",
+        ) if p.is_file()),
+        None,
+    )
+    dev_seeds = json.loads(dev_seeds_path.read_text(encoding="utf-8"))["seeds"] if dev_seeds_path else list(range(10000, 10020))
 
     main_ds = CompactDualViewDataset(
         args.data_dir, obs_horizon=2, pred_horizon=16, high_cov_threshold=args.high_cov_threshold, mmap=True

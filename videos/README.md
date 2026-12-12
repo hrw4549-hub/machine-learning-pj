@@ -28,17 +28,10 @@
 
 ## 指标口径
 
-- 推 T：`hold90` 为回合内连续 ≥10 步覆盖率 ≥90%；`final_hold90` 为第 300 步结束时仍 ≥90%；`hold95` / `final_hold95` 阈值 95%。
+- 推 T：`hold90` 为回合内连续 ≥10 步覆盖率 ≥90%；`final_hold90` 为回合最后连续 10 步（第 291–300 步）均 ≥90%；`hold95` / `final_hold95` 同理，阈值为 95%。
 - 进阶抓取：物体需在双指接触下抬升 ≥80 mm 并保持 10 步，最终放置误差在阈值内。
 - 所有评测固定测试初态与随机种子，测试集不参与调参。
 
 ## 复现
 
 视频由 `code/task5_pusht/routeA/scripts/eval_panda.py` 与 `code/task4_eval/advanced/` 生成，命令见 `code/README.md`。
-
-
-## 视频压缩包下载（GitHub Release）
-
-以上 9 段 `.mp4` 闭环演示录像已打包为 `PJ7_demo_videos.zip` 上传至本仓库 Release：
-
-- **Release 下载地址**：[https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final](https://github.com/hrw4549-hub/machine-learning-pj/releases/tag/v1.0-final)

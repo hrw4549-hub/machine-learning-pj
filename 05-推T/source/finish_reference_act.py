@@ -24,10 +24,11 @@ from mini_wam.data import ActDataset, NormalizationStats
 from mini_wam.data.image_cache import NormalizedImageCache, build_image_cache
 
 
+WORK_ROOT = Path(os.environ.get("PJ7_WORK_ROOT", str(ROOT / "runs")))
 ASSESSMENT = ROOT / "runs/reference_recipe_20261129"
-IMAGE_CACHE = Path("/home/lenovo/pj7/cache/act_pusht_normalized_20261129")
+IMAGE_CACHE = WORK_ROOT / "cache/act_pusht_normalized_20261129"
 TRAINING_SEEDS = [11, 22, 33]
-REFERENCE_LOCAL = Path("/home/lenovo/pj7/runs/act_pusht_reference_seed0_20261129_40k")
+REFERENCE_LOCAL = WORK_ROOT / "runs/act_pusht_reference_seed0_20261129_40k"
 REFERENCE_OUTPUT = REFERENCE_ROOT / "outputs/local_20261129/train_seed0_40k"
 
 
@@ -457,7 +458,7 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--wait-for-reference", action="store_true")
     args = parser.parse_args()
-    lock_path = Path("/home/lenovo/pj7/runs/act_pusht_user_workflow.lock")
+    lock_path = WORK_ROOT / "runs/act_pusht_user_workflow.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a") as lock:
         try:

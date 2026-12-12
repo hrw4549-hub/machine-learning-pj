@@ -6,18 +6,20 @@ import json
 from pathlib import Path
 import shutil
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--run-dir",
         type=Path,
-        default=Path("/mnt/project/PJ7_Task5_Improved/runs/act_dualview_routeA_seed33"),
+        default=ROOT / "runs" / "act_dualview_routeA_seed33",
     )
     parser.add_argument("--include-r0", action="store_true")
     args = parser.parse_args()
 
-    root = Path("/mnt/project/PJ7_Task5_Improved")
+    root = ROOT
     r0_dir = root / "runs" / "act_dualview_routeA_r0_seed33"
     r1_dir = args.run_dir.resolve()
     pdev_dir = r1_dir / "panda_dev"

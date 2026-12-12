@@ -1,6 +1,7 @@
 """Self-contained independent audit and manifest generator for PJ7_Task5_RouteA_82k_Delivery."""
 from __future__ import annotations
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -69,15 +70,12 @@ def summarize_rows(rows: List[Dict[str, object]]) -> Dict[str, object]:
 
 
 def load_expected_seeds() -> tuple[list[int], list[int], list[int]]:
+    baseline = ROOT.parent / "evidence" / "baseline"
     sibling = ROOT.parent / "PJ7_Task5" / "evidence"
-    if (sibling / "2d" / "final_test_seeds.json").is_file():
-        seeds_2d = json.loads((sibling / "2d" / "final_test_seeds.json").read_text(encoding="utf-8"))["seeds"]
-    else:
-        seeds_2d = list(range(910000, 910050))
-    if (sibling / "robot" / "seed33_summary.json").is_file():
-        seeds_panda20 = json.loads((sibling / "robot" / "seed33_summary.json").read_text(encoding="utf-8"))["test_seeds"]
-    else:
-        seeds_panda20 = list(range(753000, 753020))
+    f2d = next((p for p in (baseline / "final_test_seeds.json", sibling / "2d" / "final_test_seeds.json") if p.is_file()), None)
+    seeds_2d = json.loads(f2d.read_text(encoding="utf-8"))["seeds"] if f2d else list(range(910000, 910050))
+    fp20 = next((p for p in (baseline / "seed33_summary.json", sibling / "robot" / "seed33_summary.json") if p.is_file()), None)
+    seeds_panda20 = json.loads(fp20.read_text(encoding="utf-8"))["test_seeds"] if fp20 else list(range(753000, 753020))
     seeds_panda100 = list(range(767000, 767100))
     return seeds_2d, seeds_panda20, seeds_panda100
 
@@ -140,6 +138,11 @@ def verify_trace_file(gz_path: Path, summary_json_path: Path, expected_seeds: li
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, default=None, help="Optional path to routeA_v3_82k_seed33_best.pt")
+    parser.add_argument("--videos-dir", type=Path, default=None, help="Optional directory containing routeA_v3_*.mp4")
+    args = parser.parse_args()
+
     seeds_2d, seeds_panda20, seeds_panda100 = load_expected_seeds()
 
     audit = {
@@ -155,8 +158,13 @@ def main() -> None:
     }
 
     hashes = json.loads((ROOT / "evidence" / "model_hashes.json").read_text(encoding="utf-8-sig"))
-    ckpt_path = ROOT / "checkpoints" / "act_dualview_routeA_v3_82k_seed33" / "best.pt"
-    assert ckpt_path.is_file(), f"Missing delivered checkpoint: {ckpt_path}"
+    candidates = [
+        args.checkpoint,
+        ROOT / "checkpoints" / "act_dualview_routeA_v3_82k_seed33" / "best.pt",
+        ROOT.parents[1] / "weights" / "routeA_v3_82k_seed33_best.pt",
+    ]
+    ckpt_path = next((p for p in candidates if p is not None and p.is_file()), None)
+    assert ckpt_path is not None, f"Missing delivered checkpoint; checked {[str(p) for p in candidates if p is not None]}"
     ckpt_sha = sha256_file(ckpt_path)
     assert ckpt_sha == hashes["act_dualview_routeA_v3_82k_seed33"]["sha256"], (
         f"Checkpoint SHA mismatch: {ckpt_sha} vs {hashes['act_dualview_routeA_v3_82k_seed33']['sha256']}"
@@ -179,7 +187,10 @@ def main() -> None:
         base_name = gz.name.removesuffix(".jsonl.gz").removesuffix("_traces")
         audit["panda_100"][base_name] = verify_trace_file(gz, p100_dir / f"{base_name}.json", seeds_panda100)
 
-    for mp4 in sorted((ROOT / "videos").glob("*.mp4")):
+    video_candidates = [args.videos_dir, ROOT / "videos", ROOT.parents[2] / "videos"]
+    video_dir = next((d for d in video_candidates if d is not None and d.is_dir() and list(d.glob("routeA_v3_*.mp4"))), None)
+    assert video_dir is not None, f"Missing routeA_v3_*.mp4 videos in {[str(d) for d in video_candidates if d is not None]}"
+    for mp4 in sorted(video_dir.glob("routeA_v3_*.mp4")):
         assert mp4.stat().st_size > 50_000, f"Empty/corrupt video: {mp4}"
         audit["videos"][mp4.name] = {"bytes": mp4.stat().st_size, "sha256": sha256_file(mp4)}
 

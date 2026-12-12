@@ -7,7 +7,7 @@
 本交付包最终推荐最佳模型 **`ACT++ v2 (Hold@96.0% + FineTail, seed 33 @ 50k)`** 完全由本项目在本机从公开训练集（`166` 条）+ 人类纠偏（`10` 条）+ 物理规则校验生成的静止保持锚点（`2,051` 条）联合训练得到（第 `0–25k` 步完成主收敛后，从第 `25,000` 步 `last.pt` 以 `lr = 5e-5` 续训至 `50,000` 步），未使用任何第三方端到端 Push-T 策略权重初始化或替代最终交付权重：
 
 - **视觉骨干初始化**：`ResNet-18` 主干使用 `torchvision` 官方 **`ImageNet1K_V1`** 预训练权重；`layer4` 步幅修改为 `(1, 1)` 后连同全部策略参数参与本地更新。
-- **交付最佳权重路径**：[checkpoints/act_plus_v2_hold960_50k_seed33/best.pt](../checkpoints/act_plus_v2_hold960_50k_seed33/best.pt)
+- **50k 交付版权重**：`act_plus_v2_hold960_50k_seed33_best.pt`（已上传至 GitHub `v1.0-final` Release，见 [weights/README.md](../../weights/README.md)，`SHA-256 = 45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb`）
   - 选优步数：第 **`50,000`** 步（由 2D Dev 集 `10000–10019` 选出，`Dev = 19/20`）
   - 文件大小：`175,804,686` bytes（`167.7 MB`）
   - `SHA-256`：`45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb`（与 [evidence/model_hashes.json](../evidence/model_hashes.json) 中原始训练产物完全一致）

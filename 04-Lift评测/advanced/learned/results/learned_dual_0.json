@@ -1,0 +1,314 @@
+{
+  "task": "dual",
+  "split": "test",
+  "execute": 3,
+  "episodes": 10,
+  "success": 10,
+  "seconds": 223.45934799999998,
+  "checkpoint_sha256": "3b6c52a9ac43a0878c991ef288fc3796c6b5bb62122d74ee042ce18b41b239fd",
+  "objects": 30,
+  "objects_lifted": 30,
+  "objects_success": 30,
+  "results": [
+    {
+      "seed": 855200,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 5.618705539392944,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 9.810857752274718,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 7.038173292456761,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855203,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 7.358264716519051,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 11.937141186907066,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 6.329639030480606,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855206,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 4.896360634524406,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 7.864830330454259,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 8.511127194460526,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855209,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 2.692152937171658,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 9.438436457278561,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 6.207060123147124,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855212,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 4.999645614214221,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 5.867691867507388,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 9.088349811159167,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855215,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 10.137802857895812,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 6.253959661776247,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 4.355372643956984,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855218,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 8.090389769703098,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 4.618782487056207,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 6.250418351306095,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855221,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 9.16973589713499,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 5.9746309173976195,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 7.843537636309928,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855224,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 7.700095009343042,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 9.52319096429041,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 5.179306556487228,
+          "success": true
+        }
+      ]
+    },
+    {
+      "seed": 855227,
+      "success": true,
+      "objects": [
+        {
+          "object": 0,
+          "arm": 0,
+          "first_hold_step": 95,
+          "placed": true,
+          "error_mm": 8.680885461685927,
+          "success": true
+        },
+        {
+          "object": 1,
+          "arm": 1,
+          "first_hold_step": 294,
+          "placed": true,
+          "error_mm": 3.688777227519455,
+          "success": true
+        },
+        {
+          "object": 2,
+          "arm": 0,
+          "first_hold_step": 493,
+          "placed": true,
+          "error_mm": 8.28847971353496,
+          "success": true
+        }
+      ]
+    }
+  ]
+}

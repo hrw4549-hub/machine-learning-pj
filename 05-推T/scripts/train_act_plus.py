@@ -114,8 +114,14 @@ def main() -> None:
 
     bundle = load_pusht_bundle(include_human=True, pred_horizon=16)
     norm = bundle.normalization
-    dev_seeds_path = ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json"
-    dev_seeds = json.loads(dev_seeds_path.read_text(encoding="utf-8"))["seeds"]
+    dev_seeds_path = next(
+        (p for p in (
+            ROOT / "evidence" / "baseline" / "development_seeds.json",
+            ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json",
+        ) if p.is_file()),
+        None,
+    )
+    dev_seeds = json.loads(dev_seeds_path.read_text(encoding="utf-8"))["seeds"] if dev_seeds_path else list(range(10000, 10020))
 
     preload = device if device.type == "cuda" else None
     pub_ds = FastInRamDataset(

@@ -188,7 +188,10 @@ def run_step(root, row, directory, campaign, save):
                 stop_owned_tree(process)
             except Exception as stop_error:
                 row["termination_error"] = repr(stop_error)
-            row["returncode"] = process.poll()
+            try:
+                row["returncode"] = process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                row["returncode"] = process.poll()
         raise
     finally:
         row.update(finished_utc=utc(), elapsed_seconds=time.monotonic() - started)

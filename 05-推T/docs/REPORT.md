@@ -64,7 +64,7 @@
 | **`ACT++ v2 @ 25k` 三随机种子均值 ± 标准差** | `<=25k` | `60.7% ± 5.0%` | `56.7% ± 6.4%` | `24.7% ± 8.3%` | `23.3% ± 6.1%` | **共 6/150** | 0.705 / 0.669 |
 | **交付最佳版 `seed 33 @ 50k`（25k 续训）** | `50k` (50k最优) | **36/50 (72%)** | **34/50 (68%)** | 21/50 (42%) | **20/50 (40%)** | 2 | 0.746 / **0.729** |
 
-![2D Push-T 50 场景对比与结果分类](../figures/compare_2d_improved.png)
+![2D Push-T 50 场景对比与结果分类](../../figures/compare_2d_improved.png)
 
 > **2D 小结**：在统一 `<=25k` 步下，`ACT++ v2 (Hold@96.0% + FineTail)` 将三随机种子总漂移数较基线减半（`6/150` vs `12/150`），`hold95` 较 `Hold@93.5%`（`18%`）显著提高。对 `seed 33` 续训至 `50k` 后，2D Dev 达到 **`19/20 (95%)`**，冻结测试上全面追平或反超原基线最佳 `seed 33`（`hold90 = 72%`、`final_hold90 = 68%`、终态覆盖率均值 **`0.729`**、`final_hold95 = 40%`）。
 
@@ -85,13 +85,13 @@
 | **`ACT++ v2 @ 25k` 三种子均值 ± 标准差** | `<=25k` | 对齐 | 校准 (50Hz) | `78.3% ± 2.9%` | `78.3% ± 2.9%` | `35.0% ± 8.7%` | `33.3% ± 7.6%` | **`0 / 60` 零漂移** | `0.833 ± 0.028` / `0.814 ± 0.031` | 1.57 |
 | **交付最佳版 `seed 33 @ 50k`（25k 续训）** | `50k` (50k) | 对齐 | 校准 (50Hz) | **17/20 (85%)** | **16/20 (80%)** | **11/20 (55%)** | **9/20 (45%)** | 1 | 0.821 / 0.811 | 2.28 |
 
-![Panda MuJoCo 3D 消融阶梯图](../figures/panda_ablation_ladder.png)
+![Panda MuJoCo 3D 消融阶梯图](../../figures/panda_ablation_ladder.png)
 
-![Panda 20 场景逐条终态覆盖率对比](../figures/panda_per_episode_comparison.png)
+![Panda 20 场景逐条终态覆盖率对比](../../figures/panda_per_episode_comparison.png)
 
-![典型 2D 与 Panda 困难场景分步覆盖率轨迹](../figures/case_coverage_improved.png)
+![典型 2D 与 Panda 困难场景分步覆盖率轨迹](../../figures/case_coverage_improved.png)
 
-![Panda OSC 伺服追踪延迟诊断对比](../figures/sim2sim_diagnostics.png)
+![Panda OSC 伺服追踪延迟诊断对比](../../figures/sim2sim_diagnostics.png)
 
 ### 3.3 关键机理结论
 
@@ -102,8 +102,8 @@
 
 ## 4. 独立审计校验与产物索引
 
-全部冻结测试逐帧轨迹（`.jsonl.gz`）已由只读脚本 [scripts/verify_delivery.py](../scripts/verify_delivery.py) 完成全量重算与校验，结果记录于 [evidence/audit_report.json](../evidence/audit_report.json) 与 [manifest.json](../manifest.json)。
+全部冻结测试逐帧轨迹（`.jsonl.gz`）已由只读脚本 [scripts/verify_delivery.py](../scripts/verify_delivery.py) 完成全量重算与校验，结果记录于 [evidence/audit_report.json](../evidence/audit_report.json)。
 
-- **交付最佳版权重（`seed 33 @ 50k`）**：[checkpoints/act_plus_v2_hold960_50k_seed33/best.pt](../checkpoints/act_plus_v2_hold960_50k_seed33/best.pt)（`SHA-256 = 45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb`）
+- **50k 交付版权重（`seed 33 @ 50k`）**：`act_plus_v2_hold960_50k_seed33_best.pt`（已上传至 GitHub `v1.0-final` Release，见 [weights/README.md](../../weights/README.md)，`SHA-256 = 45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb`）
 - **核心代码模块**：[src/data.py](../src/data.py)、[src/models/act_plus.py](../src/models/act_plus.py)、[src/panda_env.py](../src/panda_env.py)
-- **展示视频目录**：[videos/](../videos)（`seed 33 @ 50k` Panda 双视角与 2D 闭环典型案例）
+- **展示视频目录**：[videos/README.md](../../videos/README.md)（主包演示视频统一发布于 `v1.0-final` Release `PJ7_demo_videos.zip`）

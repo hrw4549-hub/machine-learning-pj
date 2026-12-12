@@ -179,9 +179,14 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=ROOT / "runs" / "teacher_wrap_recovery_400")
     args = parser.parse_args()
 
-    dev_seeds = set(
-        json.loads((ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json").read_text(encoding="utf-8"))["seeds"]
+    dev_seeds_path = next(
+        (p for p in (
+            ROOT.parent / "evidence" / "baseline" / "development_seeds.json",
+            ROOT.parent / "PJ7_Task5" / "evidence" / "2d" / "development_seeds.json",
+        ) if p.is_file()),
+        None,
     )
+    dev_seeds = set(json.loads(dev_seeds_path.read_text(encoding="utf-8"))["seeds"]) if dev_seeds_path else set(range(10000, 10020))
     forbidden = FORBIDDEN_SEEDS | dev_seeds
     candidate_seeds = list(range(args.seed_start, args.seed_start + args.max_seeds))
     assert not forbidden.intersection(candidate_seeds)

@@ -1,12 +1,10 @@
-# PJ7 任务 3：Lift ACT 训练与交接
+# PJ7 任务 3：Lift ACT 训练代码与记录
 
-本工程承接小组交付的 Lift 环境与示范，完成用户负责的 ACT 训练流程：数据接口检查、20/50 条示范训练、验证选模、checkpoint、训练曲线和闭环推理交接。实际数值和完成状态以 任务3实验报告（`docs/任务3实验报告.md`） 及 `runs/` 中原始记录为准；离线动作误差不是闭环成功率。
+> **口径提示**：本目录为 Lift ACT 训练原始子工程记录；统一口径的 20/50 示范（5 种子 60 初态均达 `0.950`）与 `K=1/5/10` 闭环评测汇总见顶层 [公共报告.pdf](../公共报告.pdf) 与 [04-Lift评测/results/2026-11-15/评测报告.md](../04-Lift评测/results/2026-11-15/评测报告.md)。已归档的中间文档路径以反引号保留说明。
 
-第二轮优化按 [优化计划](OPTIMIZATION_PLAN.md) 执行，当前实际状态见 `optimization/status.json`，冻结配置见 `optimization/campaign.json`。第二轮使用新的封存测试集、5 个训练随机种子及 20/50/100 条示范对照；旧 test20 已在第一轮使用，不能再用于优化选模。第一轮交接包和下文第一轮运行记录保留。第二轮的部署权重由闭环验证选择，不能直接以训练目录中的 `best.pt` 替代。完整步骤见 V2 优化复现与交接（`docs/优化复现与交接.md`）。
+本工程承接小组交付的 Lift 环境与示范，完成 ACT 训练流程：数据接口检查、20/50 条示范训练、验证选模、checkpoint、训练曲线与闭环推理。详细中间记录见原工程 `docs/任务3实验报告.md` 与 `runs/`。
 
-第二轮已完成15个独立复验模型和1900个正式测试回合，并通过独立轨迹审计。新60初态上，20/50/100条示范的五种子平均成功率分别为95.00%、95.67%、99.67%；50条模型在随机200初态上为96.40%。标准差、逐种子结果和配对分析见 第二轮正式报告（`optimization/report/second_round_report_zh.md`），汇报内容见 任务3 Pre稿（`docs/任务3_V2_Pre准备.md`）。
-
-视频有两种用途：60回合闭环复跑索引（`optimization/demos/演示索引.md`） 保留全部成功与超时，60回合结果和步数一致、58个成功轨迹一致；两个超时回合后段动作不同，**严格动作轨迹复现失败**，原凭证与差异审计均保留。另有 高清全景动作回放（`optimization/presentation_playback/README_zh.md`），按正式顺序展示首个成功和首个超时，455步高度与正式记录完全相同；它读取已保存动作，不是重新运行策略，也不增加测试分母。
+第二轮优化按 [优化计划](OPTIMIZATION_PLAN.md) 执行，状态与配置见 `optimization/status.json` 和 `optimization/campaign.json`；原过程文档（`docs/优化复现与交接.md`、`optimization/report/second_round_report_zh.md`、`docs/任务3_V2_Pre准备.md`）与中间回放索引（`optimization/demos/演示索引.md`、`optimization/presentation_playback/README_zh.md`）已汇总精简入顶层报告与 [videos/](../videos/README.md)。
 
 `scripts/complete_optimization.py` 是一次性本地收尾流水线，不重启训练、不创建定时任务、不发送通知；任一步失败立即停止并保留日志。本次首次收尾在严格视频复现门禁停止，随后使用显式 `--review-existing-replay` 仅复核现有录像的有限一致性范围，没有放宽容差或反复重跑。当前归档验收入口为 `delivery/optimization_completion/latest.json`；只有其详细记录 `status=complete` 且含归档SHA256，才能宣称整套交付已完成。交付ZIP另附 `.receipt.json` 和 `.sha256`。
 
@@ -127,12 +125,12 @@ ACT-small 使用 hidden 128、FFN 512、4 heads、2 层观测 encoder、2 层 CV
   --split-file inputs/lift_data/splits/test.txt --output runs/test50_new --video
 ```
 
-默认最大 400 步，方块中心严格高于桌面 4 cm 并连续保持 1 秒（20 Hz 下 20 步）记为成功；从开始到持续成功达成的执行步数仅对成功回合统计，失败/超时单列。评测保存完整协议、逐回合数据、轨迹与可选 MP4，详细字段见 评测交接（`docs/evaluation_handoff.md`）。该测试是从留出示范保存的初态恢复，不能声称覆盖任意随机物体位置。
+默认最大 400 步，方块中心严格高于桌面 4 cm 并连续保持 1 秒（20 Hz 下 20 步）记为成功；从开始到持续成功达成的执行步数仅对成功回合统计，失败/超时单列。评测保存完整协议、逐回合数据、轨迹与可选 MP4，详细字段见 `docs/evaluation_handoff.md`。该测试是从留出示范保存的初态恢复，不能声称覆盖任意随机物体位置。
 
 `--execution-horizon` 表示每次预测后执行多少步再观察，须不超过预测块 K；时间集成 `--temporal-ensemble` 要求执行长度为 1，并每步重预测。更改执行长度应作为单独比较并保存完整设置，不能悄悄改变演示标准。PushT 不在此次任务 3 的已交付训练范围中。
 
 ## 提交前核对
 
-保留原始训练 CSV、配置、best/last 权重、数据与划分哈希、评测协议及成功/失败案例。将实际结果与局限填入实验报告，并按 AI 与贡献说明（`docs/AI与贡献说明.md`） 逐项核对成员归属。本人需要能够解释 9/7 维接口、padding、train-only normalization、CVAE 的训练/推理差异及离线与闭环指标的区别。
+保留原始训练 CSV、配置、best/last 权重、数据与划分哈希、评测协议及成功/失败案例。成员贡献与 AI 说明见顶层 [README.md](../README.md)（原过程文件 `docs/AI与贡献说明.md` 已合并整理）。
 
 引用 ACT 论文 [Zhao 等，RSS 2023](https://arxiv.org/abs/2304.13705)、[ACT 官方代码](https://github.com/tonyzhaozh/act)、[robomimic 数据](https://robomimic.github.io/docs/datasets/robomimic_v0.1.html) 与 [robosuite](https://robosuite.ai/)；保留 `vendor/act/LICENSE`，说明 ImageNet 预训练与 ACT-small 结构调整。细节与原始证据见 `docs/source_notes.md`。

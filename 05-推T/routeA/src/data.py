@@ -19,6 +19,9 @@ IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 
 def default_baseline_data_root() -> Path:
+    local = Path(__file__).resolve().parents[2] / "data"
+    if local.is_dir():
+        return local
     return Path(__file__).resolve().parents[2] / "PJ7_Task5" / "data"
 
 

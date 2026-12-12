@@ -1,0 +1,23 @@
+{
+  "model": {
+    "state_dim": 39,
+    "command_dim": 6,
+    "horizon": 6,
+    "width": 96
+  },
+  "seed": 46129,
+  "steps": 6500,
+  "batch": 128,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.6.0+cu126",
+  "training_audit": {
+    "six_retained": 24,
+    "dual_retained": 24
+  },
+  "validation_audit": {
+    "six_retained": 8,
+    "dual_retained": 8
+  },
+  "training_examples": 49032,
+  "validation_examples": 16344
+}

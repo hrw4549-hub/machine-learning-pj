@@ -1,7 +1,7 @@
-# PJ7 Task 5（Route A v3 @ 82k）：纯视觉双视角 Panda 3D 推 T
+# PJ7 Task 5（Route A v3 @ 82k）：双视角规范化视觉 Panda 3D 推 T
 
-> **主权重**：**`ACT++ Dual-View Route A v3 (seed 33 @ 82k)`**（[routeA_v3_82k_seed33_best.pt（Release 下载）](../../weights/README.md)，`step = 82000`，`sha256: 6e82f8c96862f6596002e20b66612a4767acffe3a1f2aaaf4835a18193ca0b55`，`exec_steps = 4`，`temporal_ensemble = False`）  
-> **核心特点**：**100% 纯视觉端到端推理**——仅输入最近 2 帧俯视桌面与目标区双视角图像 + 末端平面坐标，不读取仿真器的 T 块真值位姿、覆盖率或接触计数信号，即可稳定实现全向绕行推挤与高精度终态保持。
+> **主权重**：**`ACT++ Dual-View Route A v3 (seed 33 @ 82k)`**（`routeA_v3_82k_seed33_best.pt`，见 [weights/README.md](../../weights/README.md) 与 Release `v1.0-final`，`step = 82000`，`sha256: 6e82f8c96862f6596002e20b66612a4767acffe3a1f2aaaf4835a18193ca0b55`，`exec_steps = 4`，`temporal_ensemble = False`）  
+> **核心特点**：**策略决策端仅输入规范化双视角图像与末端坐标**——不读取显式 T 块位姿向量、覆盖率或接触计数规则（规范化画布由仿真几何渲染，见公共报告第 3.3 节），即可稳定实现全向绕行推挤与高精度终态保持。
 
 ---
 
@@ -11,14 +11,14 @@
 
 | 方案 | 推理依赖 | `hold90` | `final_hold90` | `hold95` | `final_hold95` | `mean_max` | `mean_final` | 终态 `<5%` | 跟踪误差 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 原 50k 单视角基线 | 纯视觉 | 78/100 | 73/100 | 35/100 | 32/100 | 0.8407 | 0.8066 | 9 | 2.50 mm |
+| 原 50k 单视角基线 | 规范化图像（单视角） | 78/100 | 73/100 | 35/100 | 32/100 | 0.8407 | 0.8066 | 9 | 2.50 mm |
 | 几何短推 + 保护 (`guard`) | 仿真真值位姿/覆盖率 | 78/100 | 78/100 | 59/100 | 58/100 | 0.8498 | 0.8321 | 8 | 2.45 mm |
 | `guard` + 停滞续行 (`continuation`) | 仿真真值位姿/覆盖率 | 83/100 | 83/100 | 63/100 | 62/100 | 0.8732 | 0.8570 | 7 | 2.40 mm |
-| Route A v2 (`58k`) | 纯视觉 | 90/100 | 84/100 | **80/100** | **75/100** | 0.9152 | 0.8724 | 8 | 1.40 mm |
-| **Route A v3 (`82k`)** | **100% 纯视觉** | **93/100** | **85/100** | 79/100 | 74/100 | **0.9303** | **0.9023** | **6** | **1.35 mm** |
+| Route A v2 (`58k`) | 规范化图像（双视角） | 90/100 | 84/100 | **80/100** | **75/100** | 0.9152 | 0.8724 | 8 | 1.40 mm |
+| **Route A v3 (`82k`)** | **规范化图像（双视角）** | **93/100** | **85/100** | 79/100 | 74/100 | **0.9303** | **0.9023** | **6** | **1.35 mm** |
 
 - 相比原 50k 基线：`hold90` **+15 个百分点**（`p = 0.0059`）、`final_hold90` **+12 个百分点**（`p = 0.0501`）、`hold95` **+44 个百分点**（`p = 2.40 × 10⁻⁹`）、`final_hold95` **+42 个百分点**（`p = 7.46 × 10⁻⁹`）。
-- 相比依赖真值规则的 `continuation`：纯视觉端到端取得 `hold90` **+10 个百分点**、`final_hold90` **+2 个百分点**、`hold95` **+16 个百分点**（`p = 0.0226`）、`final_hold95` **+12 个百分点**，平均终态覆盖率首次突破 **`90%`**（`0.9023`）。
+- 相比依赖真值规则的 `continuation`：规范化双视角策略取得 `hold90` **+10 个百分点**、`final_hold90` **+2 个百分点**、`hold95` **+16 个百分点**（`p = 0.0226`）、`final_hold95` **+12 个百分点**，平均终态覆盖率首次突破 **`90%`**（`0.9023`）。
 
 ### 1.2 Frozen Panda 3D（20 场景 `753000–753019`，`auto_lift = False`）
 
@@ -67,9 +67,9 @@ PJ7_Task5_RouteA_82k_Delivery/
     └── audit_report.json                          # verify_delivery.py 全量一致性校验报告
 ```
 
-演示视频（位于顶层 `videos/` 目录）：
-- 高精终态保持：[routeA_v3_success_753001.mp4（Release 视频包）](../../videos/README.md)（`0.981`）、[routeA_v3_success_753006.mp4（Release 视频包）](../../videos/README.md)（`0.969`）、[routeA_v3_success_753018.mp4（Release 视频包）](../../videos/README.md)（`0.975`）
-- 峰值达标后末段回落分析案例：[routeA_v3_fail_753000.mp4（Release 视频包）](../../videos/README.md)（峰值 `0.980`，终态 `0.680`）
+演示视频（归档于 `v1.0-final` Release `PJ7_demo_videos.zip`，索引见 [videos/README.md](../../videos/README.md)）：
+- 高精终态保持：`routeA_v3_success_753001.mp4`（`0.981`）、`routeA_v3_success_753006.mp4`（`0.969`）、`routeA_v3_success_753018.mp4`（`0.975`）
+- 峰值达标后末段回落分析案例：`routeA_v3_fail_753000.mp4`（峰值 `0.980`，终态 `0.680`）
 
 ---
 
@@ -87,14 +87,14 @@ export MUJOCO_GL=egl SDL_VIDEODRIVER=dummy
 # Frozen 2D 50 场景
 python scripts/eval_2d.py \
   --policy-type act_plus \
-  --checkpoint <weights_dir>/routeA_v3_82k_seed33_best.pt \
+  --checkpoint ../../weights/routeA_v3_82k_seed33_best.pt \
   --exec-steps 4 --seed-split test \
   --output-dir /tmp/rerun_82k_2d --trace-gz /tmp/rerun_82k_2d/traces.jsonl.gz
 
 # Frozen Panda 3D 20 场景
 python scripts/eval_panda.py \
   --policy-type act_plus \
-  --checkpoint <weights_dir>/routeA_v3_82k_seed33_best.pt \
+  --checkpoint ../../weights/routeA_v3_82k_seed33_best.pt \
   --proj-mode aligned --servo-mode calibrated --exec-steps 4 \
   --output-json /tmp/rerun_82k_panda20.json --trace-gz /tmp/rerun_82k_panda20_traces.jsonl.gz
 ```

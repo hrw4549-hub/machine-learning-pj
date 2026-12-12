@@ -1,0 +1,115 @@
+{
+  "best_step": 25000,
+  "candidates": [
+    {
+      "step": 5000,
+      "val_action_mae_px": 22.923629413951527,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 14,
+        "hold95_successes": 7,
+        "final_hold90_successes": 13,
+        "final_hold95_successes": 7,
+        "ever_gt87_successes": 16,
+        "mean_max_coverage": 0.8708202470576341,
+        "mean_final_coverage": 0.8225694886542462,
+        "mean_completion_steps_90": 181.14285714285714,
+        "categories": {
+          "held_at_end": 13,
+          "held_then_lost": 1,
+          "reached_not_held": 1,
+          "never_reached": 5
+        },
+        "elapsed_seconds": 19.650851408000108
+      }
+    },
+    {
+      "step": 10000,
+      "val_action_mae_px": 23.2076398676092,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 16,
+        "hold95_successes": 9,
+        "final_hold90_successes": 15,
+        "final_hold95_successes": 9,
+        "ever_gt87_successes": 17,
+        "mean_max_coverage": 0.8686181599800417,
+        "mean_final_coverage": 0.8218713897322274,
+        "mean_completion_steps_90": 165.625,
+        "categories": {
+          "held_at_end": 15,
+          "held_then_lost": 1,
+          "reached_not_held": 0,
+          "never_reached": 4
+        },
+        "elapsed_seconds": 19.40148267700033
+      }
+    },
+    {
+      "step": 15000,
+      "val_action_mae_px": 23.233480973677203,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 17,
+        "hold95_successes": 5,
+        "final_hold90_successes": 14,
+        "final_hold95_successes": 5,
+        "ever_gt87_successes": 17,
+        "mean_max_coverage": 0.8671626594221695,
+        "mean_final_coverage": 0.8271137295922847,
+        "mean_completion_steps_90": 165.58823529411765,
+        "categories": {
+          "held_at_end": 14,
+          "held_then_lost": 3,
+          "reached_not_held": 0,
+          "never_reached": 3
+        },
+        "elapsed_seconds": 19.709960663999937
+      }
+    },
+    {
+      "step": 20000,
+      "val_action_mae_px": 23.341653014674332,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 17,
+        "hold95_successes": 10,
+        "final_hold90_successes": 17,
+        "final_hold95_successes": 10,
+        "ever_gt87_successes": 18,
+        "mean_max_coverage": 0.882120019315978,
+        "mean_final_coverage": 0.8741685544003914,
+        "mean_completion_steps_90": 170.1764705882353,
+        "categories": {
+          "held_at_end": 17,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 3
+        },
+        "elapsed_seconds": 19.90188054500004
+      }
+    },
+    {
+      "step": 25000,
+      "val_action_mae_px": 23.29719456759366,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 18,
+        "hold95_successes": 9,
+        "final_hold90_successes": 15,
+        "final_hold95_successes": 9,
+        "ever_gt87_successes": 19,
+        "mean_max_coverage": 0.9278439656118482,
+        "mean_final_coverage": 0.8874328500570737,
+        "mean_completion_steps_90": 177.38888888888889,
+        "categories": {
+          "held_at_end": 15,
+          "held_then_lost": 3,
+          "reached_not_held": 1,
+          "never_reached": 1
+        },
+        "elapsed_seconds": 20.326654022000184
+      }
+    }
+  ]
+}

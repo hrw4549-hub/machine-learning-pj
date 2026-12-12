@@ -1,0 +1,18 @@
+# Task 5：推 T（2D gym-pusht + Panda 3D robosuite）依赖
+# 训练环境：Python 3.9，CUDA 12.6（CPU 也可跑评测，速度较慢）
+
+torch>=2.4
+torchvision>=0.19
+numpy>=1.24
+h5py>=3.8
+gymnasium>=0.29
+gym-pusht>=0.1.6
+pymunk>=6.4
+shapely>=2.0
+opencv-python>=4.8
+einops>=0.7
+PyYAML>=6.0
+pillow>=10.0
+matplotlib>=3.5
+robosuite==1.5.1
+mujoco==3.2.7

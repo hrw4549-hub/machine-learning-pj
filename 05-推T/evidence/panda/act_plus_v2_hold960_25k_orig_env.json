@@ -1,0 +1,25 @@
+{
+  "episodes": 20,
+  "hold90_successes": 12,
+  "hold95_successes": 3,
+  "final_hold90_successes": 10,
+  "final_hold95_successes": 3,
+  "ever_gt87_successes": 14,
+  "mean_max_coverage": 0.7404754033315971,
+  "mean_final_coverage": 0.6721364513202792,
+  "mean_completion_steps_90": 147.16666666666666,
+  "categories": {
+    "held_at_end": 10,
+    "held_then_lost": 2,
+    "reached_not_held": 1,
+    "never_reached": 7
+  },
+  "elapsed_seconds": 99.11242797599994,
+  "mean_track_err_mm": 6.553296335604908,
+  "proj_mode": "original",
+  "servo_mode": "original",
+  "policy_type": "act_plus",
+  "checkpoint": "/mnt/project/PJ7_Task5_Improved/runs/act_plus_v2_hold960_25k_seed11/best.pt",
+  "temporal_ensemble": false,
+  "exec_steps": 4
+}

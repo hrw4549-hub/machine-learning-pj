@@ -1,0 +1,726 @@
+% !TeX program = xelatex
+\documentclass[UTF8, 11pt, a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{a4paper, left=2.3cm, right=2.3cm, top=2.5cm, bottom=2.5cm}
+\usepackage{graphicx}
+
+% 配图使用资料目录中经核对的副本；缺图直接报错，避免产生空白占位。
+\newcommand{\reportimage}[2][]{\includegraphics[#1]{#2}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[section]{placeins}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{longtable}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\definecolor{fudanblue}{RGB}{14,43,136}
+
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{12pt}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\renewcommand{\cftdotsep}{1.2}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecindent}{1.5em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\setlength{\parskip}{0.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{topsep=0.3em,itemsep=0.15em,parsep=0pt,leftmargin=2em}
+\setlist[enumerate]{topsep=0.3em,itemsep=0.15em,parsep=0pt,leftmargin=2em}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PJ7 期末实验报告}
+\fancyhead[R]{\small 机器人模仿学习}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ctexset{
+    section={format=\Large\bfseries,beforeskip=1.5ex plus 0.3ex,afterskip=0.8ex},
+    subsection={format=\large\bfseries,beforeskip=1.2ex plus 0.2ex,afterskip=0.6ex}
+}
+\hypersetup{pdftitle={PJ7 期末实验报告：机器人模仿学习},pdfsubject={Lift 对照实验、推 T 闭环控制与扩展抓取}}
+
+
+
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\newcommand{\record}[1]{\hyperref[app:sources]{[R#1]}\allowbreak}
+\newcommand{\tightsection}[1]{\FloatBarrier\Needspace{8\baselineskip}\section{#1}}
+\newcommand{\tightsubsection}[1]{\FloatBarrier\Needspace{5\baselineskip}\subsection{#1}}
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{1.1cm}
+    \includegraphics[width=4.2cm]{figures/fudan_seal_blue.png}\par
+    \vspace{0.7cm}
+    {\heiti\fontsize{25}{34}\selectfont 复旦大学\par}
+    \vspace{1.7cm}
+    {\heiti\fontsize{29}{40}\selectfont PJ7 期末实验报告\par}
+    \vspace{0.7cm}
+    {\heiti\fontsize{20}{29}\selectfont 机器人模仿学习\par}
+    \vspace{0.8cm}
+    {\color{fudanblue}\rule{0.88\textwidth}{0.8pt}\par}
+    \vspace{0.5cm}
+    {\large Lift 对照实验、推 T 闭环控制与扩展抓取\par}
+    \vfill
+    {\normalsize
+    杨明煜（24300720104）\quad 王瀚墨（24300720176）\quad 缪鹏（24300720135）\\[0.35em]
+    王浩然（24300720119）\quad 李思博（24300720212）\quad 段蕴芳（24300720230）\par}
+    \vspace*{2.0cm}
+\end{titlepage}
+
+\pagenumbering{Roman}
+\thispagestyle{plain}
+\pdfbookmark[0]{目录}{report-toc}
+\begingroup
+\small
+\setlength{\baselineskip}{14pt}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\phantomsection
+\addcontentsline{toc}{section}{摘要}
+\section*{\centering 摘要}\label{page:main-start}
+本报告围绕 Lift 与推 T 任务，在 MuJoCo 和 robosuite 仿真中复现并优化基于 Transformer 的动作分块策略（Action Chunking with Transformers, ACT）闭环控制流程。Lift 的 20 条与 50 条示范各采用 5 个训练种子，在相同 60 个初态上评测，成功率均值均为 0.950，成功回合的平均完成步数分别为 65.60 和 63.79；执行长度比较中，\(K=5\) 的平均完成步数最低。推 T 的 Route A v3 以全局与目标区域两路规范化仿真图像、末端平面坐标为输入，每次预测 16 步动作并执行前 4 步；在 100 个配对 3D 场景上，过程 90\% 达标率由 50k 单视角基线的 78\% 提高至 93\%，末 10 步持续达标率由 73\% 提高至 85\%。扩展抓取的脚本控制对照中，腕部偏航对齐使双臂三物体的整局完成数由 6/30 增至 30/30。
+
+\noindent\textbf{关键词：}机器人模仿学习；ACT；动作分段执行；推 T；终态保持
+
+\section{任务目标}\label{sec:tasks}
+本项目研究 ACT 策略在 Lift 和推 T 任务中的闭环表现，并通过脚本抓取对照分析腕部朝向的影响。机器人模仿学习若仅采用单步状态—动作映射，微小预测偏差会在长程控制中不断放大（即复合误差问题）；ACT 通过一次预测未来多步“动作块（action chunk）”平滑轨迹，并在执行若干前缀步后重新结合新观测重规划，在轨迹连贯性与闭环纠偏灵敏度之间取得平衡。在此框架下，Lift 比较示范数量与动作执行长度，推 T 比较保持监督、观测构造和控制接口的不同配置，扩展抓取则围绕操作空间控制（Operational Space Control, OSC）比较固定腕部与偏航对齐两种设置。
+
+这三个任务分别强调动作完成过程中的不同环节。Lift 要求在视觉定位后建立有效夹持，并在抬升阶段持续承受物体重量；推 T 通过接触改变物体的平移与转动，接近目标后的后续动作也会影响终态；扩展抓取则将物体形状、朝向和多次搬运纳入同一回合。三者均以完整闭环轨迹作为评价对象，单步动作预测误差只用于说明学习过程，最终表现由环境中的任务判据确定。
+
+Lift 与推 T 策略重复执行观测、动作块预测、前缀执行与反馈更新，扩展抓取则按预设阶段执行 OSC 控制。Lift 统计成功率与成功回合的完成步数，推 T 统计覆盖率与持续保持，抓取任务分别统计整局和物体完成数。各组的测试初态与统计单位见第~\ref{sec:setup}~节。
+
+
+\tightsubsection{Lift：抓取与持续抬升}
+机械臂抓取桌面方块并持续抬升。策略输入为第三人称全局相机（\texttt{agentview}）与机械臂腕部手眼相机（\texttt{robot0\_eye\_in\_hand}）两路图像及机器人本体状态，输出末端位姿增量控制动作（\texttt{OSC\_POSE}）。成功要求动作执行后方块中心严格高于桌面 4 cm，连续保持 20 个控制步；控制频率为 20 Hz，保持窗口为 1 s，每回合上限为 400 步。完成步数包含保持阶段，只统计成功回合。\record{1}
+
+Lift 的抓取过程包含接近方块、夹爪闭合、方块离桌和持续抬升。短暂离桌后仍可能滑落，因此成功判据同时要求抬升高度和连续保持时长。成功率反映任务完成比例，成功回合的平均完成步数用于比较完成效率。
+
+示范数量对照使用 20 条与 50 条训练示范，其中 20 条子集包含于 50 条子集，每组包含五个训练种子的模型。执行长度对照固定同一个模型，改变两次观测之间连续执行的动作数。两类对照分别考察训练数据规模和执行方式。
+
+
+\tightsubsection{推 T：对齐与终态保持}
+推杆将 T 形物体移入目标轮廓，并在动作持续执行时保持覆盖率。2D 环境与 Panda 3D 环境分别评测；3D 主对照均采用 \texttt{auto\_lift=False}（不在首次达标后自动抬臂终止，而是强制策略持续控制至第 300 步，以严格检验到位后是否会因误推而漂移失守）。每回合执行 300 个策略控制步，同时统计过程达标、终态保持与漂移失败。\record{3}\record{4}
+
+推 T 的任务目标包含进入目标区与在目标区保持两个环节。T 形轮廓的重合同时受中心位置和方向影响；推杆接触位置改变后，物体可能以平移为主，也可能发生转动。策略既要在偏差较大时形成有效推进，也要在高覆盖区域减少后续扰动。评测因此保留 90\% 与 95\% 两档阈值，分别观察基本对齐和更严格重合的表现。
+
+2D 环境提供平面推移的对照，Panda 环境还包含目标平面坐标到机械臂实际运动之间的控制接口。两类环境使用各自的冻结初态，比较重点为同一环境内的版本变化。项目从早期 ACT 与 ACT++ 的保持监督和接口校准，推进至 Route A 的全局和目标区域观测、历史帧输入与闭环执行；各版本的训练预算与测试结果在第~\ref{sec:results}~节列出。
+
+
+\tightsubsection{扩展抓取：双臂交替搬运}
+双臂按 A$\to$B$\to$A 顺序交替搬运三个长方体，位置加入 \(\pm10\) mm 平面扰动，物体偏航独立采样。所报告的偏航对齐对照使用读取仿真位姿的脚本化操作空间控制（OSC）；整局成功要求该局全部物体均完成持续抬升和最终放置。\record{6}
+
+扩展抓取关注初始朝向改变后，夹爪能否沿适合物体长宽的方向闭合。双臂任务按顺序在两个工作区间搬运三个物体，另一机械臂在非执行阶段停放，任一物体失败都会影响整局结果。这里的“双臂”对应交替操作，评价对象是搬运顺序与各物体的抓放完成情况。
+
+固定腕部与偏航对齐在相同初态上配对比较，其他控制阶段、预算和目标位置保持相同。目标是评估腕部朝向设置对脚本抓取的影响，并定位差异主要出现在抬升还是放置环节。最终放置判据检查物体中心位置与高度，不评价最终偏航角。
+
+
+
+
+\tightsection{实验设置与评价指标}\label{sec:setup}
+\tightsubsection{数据与版本范围}
+Lift 默认训练工程使用 robomimic~\cite{robomimic} 的视觉示范数据，共 90 条示范、4,337 步，每路图像为 \(128\times128\) RGB。\texttt{train\_20}、\texttt{train\_50}、\texttt{valid}、\texttt{test} 分别含 20、50、20、20 条示范，\texttt{train\_20} 包含于 \texttt{train\_50}；训练、验证、测试的用途保持区分。表~\ref{tab:protocol} 的五种子固定初态复验采用统一评测协议，与默认训练工程中的留出划分分别记录。\record{1}\record{2}
+
+ACT++ v2 早期推 T 配置使用公开 Push-T 数据~\cite{pusht}，划分为 166 条训练示范、20 条验证示范与 20 条保留测试示范；20,856 是公开训练部分的有效动作块窗口数。为弥补公开推挤轨迹缺乏到位后驻留示范的不足，该阶段另补充了 10 条人工纠偏轨迹和 2,051 个 \texttt{Hold@96.0\%}（覆盖率不低于 96\% 时的静止保持）样本窗口，并引入 \texttt{FineTail}（轨迹高覆盖尾段重采样）。Route A v3 使用教师示范、绕行恢复、数据集聚合（DAgger）与双视角保持数据，按该阶段配置混合采样；混合采样配置见附录~\ref{app:config}。\record{3}\record{4}
+
+本项目仿真环境基于 MuJoCo~\cite{mujoco} 与 robosuite~\cite{robosuite}，各阶段的实验硬件平台与软件版本见附录~\ref{app:config}。表~\ref{tab:protocol}概括主要对照实验的评测范围与统计单位。\record{1}\record{4}\record{6} Lift 数据量对照按训练种子报告均值和离散程度，推 T 与扩展抓取以配对初态比较；来自不同初态集合的百分比各自保留。
+
+\begin{table}[H]
+    \centering\small
+    \caption{主要结果的测试集与统计单位}\label{tab:protocol}
+    \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{5.2cm}L@{}}
+        \toprule
+        \textbf{实验} & \textbf{模型或条件} & \textbf{样本量与统计单位} \\
+        \midrule
+        Lift 示范数量 & 20/50 条；种子 11/22/33/44/55 & 每模型同一组 60 初态；共 600 回合 \\
+        Lift 执行长度 & 50 条、种子 33；\(K=1/5/10\) & 20 个固定验证初态（valid20）；每组 20 回合 \\
+        推 T 2D & 各配置分别报告 & 50 场景；910000--910049 \\
+        Panda 3D & 各配置分别报告 & 20 场景；753000--753019 \\
+        Panda 3D 配对对照 & 50k 基线、规则方案及 Route A & 100 场景；767000--767099 \\
+        双臂三物体 & 固定腕部 / 偏航对齐 & 30 初态；774000--774029 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+训练示范中的回合与在线评测初态承担不同作用。示范中的连续帧用于构造监督动作块，在线评测则从指定初态出发，让策略自身动作影响后续观测。相邻监督窗口存在重叠，其数量不能直接作为独立测试样本量；同样，训练集中的 20 条或 50 条示范数也不等于评测回合数。
+
+Lift 的五种子均值描述同一数据规模下不同训练结果的平均水平，样本标准差描述这些种子成功率的离散程度。它与单次成功率的置信区间含义不同。完成步数采用成功条件下的均值，当某组出现失败时，这个均值不包含失败轨迹已消耗的全部预算。
+
+\tightsubsection{推 T 指标的统一定义}
+令 \(c_t\) 为环境在第 \(t\) 个策略控制步后记录的覆盖率，\(T=300\)，连续窗口 \(W=10\)，阈值 \(\tau\in\{0.90,0.95\}\)。过程达标与终态保持分别定义为
+\begin{align}
+H_\tau &= \mathbf{1}\!\left[\exists t\in\{W,\ldots,T\}:\min_{j=t-W+1}^{t}c_j\ge\tau\right],\label{eq:process}\\
+F_\tau &= \mathbf{1}\!\left[\min_{j=T-W+1}^{T}c_j\ge\tau\right].\label{eq:final}
+\end{align}
+\texttt{hold90/95} 对应 \(H_{0.90}/H_{0.95}\)，\texttt{final\_hold90/95} 对应 \(F_{0.90}/F_{0.95}\)。因此，终态保持要求第 291--300 步全部达到阈值；末步覆盖率是另一个标量指标。报告表中“过程 90/95”和“终态 90/95”均为满足相应条件的回合占比。\record{5}
+
+在 90\% 阈值下，回合分为：终态保持；曾连续达标而终态未保持（\texttt{held\_then\_lost}）；曾越过阈值但连续保持不足 10 步；从未越过阈值。漂移失败以回合数报告，不能与成功率、平均覆盖率混用。
+
+由定义可得 \(F_\tau\le H_\tau\)：末段达标的轨迹必然也在过程中完成过一个连续达标窗口。对于同一测试集，\(H_\tau-F_\tau\) 对应曾保持达标、但最后窗口不再达标的回合占比。例如，过程 90 达标率较高而终态 90 明显较低时，需要检查到位之后的动作是否仍在扰动物体。当 \(H_\tau=F_\tau\) 时，没有“曾连续达标而终态未保持”的回合，达标过程本身仍可能有短时波动。
+
+平均终态覆盖率 \(\bar c_T\) 与上述二值指标互为补充。平均值利用所有回合的末步覆盖率，对距离阈值很近的变化更敏感；持续保持率则回答多少回合满足完整窗口。若若干轨迹的末步覆盖率提高、但仍未跨过连续阈值，均值会变化而保持成功数可以不变。平均覆盖率 0.90 表示末步覆盖率的均值，90\% 的保持成功率则表示满足连续窗口的回合比例。
+
+
+\tightsubsection{步数、频率与抓取判据}
+训练更新步数、预测动作块长度、一次重规划后实际执行的动作数以及底层伺服子步分别记录。Lift 的动作执行与控制步均按 20 Hz 协议统计。早期 2D 推 T 协议为 10 Hz；Panda 的校准配置将底层 OSC 设为 50 Hz，每步策略输出由底层按伺服频率与策略频率之比执行多步伺服子步。由于策略决策频率与底层 50 Hz 伺服频率分属不同时间尺度，本文对 Panda 环境的 300 个策略控制步均以策略步为单位统计，不直接按 50 Hz 换算时长。\record{1}\record{3}\record{5}
+
+扩展抓取要求每件物体在双指接触下抬高至少 80 mm，并持续 10 步；最后 10 步还需保持在桌面高度附近和目标位置范围内。双臂三物体的平面放置容差为 35 mm，采用 597 步预算。整局完成数与物体完成数分别给出，物体数不作为整局比较的独立样本量。\record{6}
+
+不同时间尺度还决定了动作块的实际含义。训练更新一步指一次优化器参数更新，20 步或 16 步预测指动作序列长度，\(K\) 指本次取用的前缀长度，底层伺服子步则是机械臂跟踪目标时的内部控制。增加训练步数、延长预测序列或提高伺服频率分别改变不同环节。表中 k 表示千次训练更新，轨迹图的横轴和任务预算采用策略控制步。
+
+配对场景使同一初态可在不同条件下重复出现，其价值在于减少初始位置与朝向差异对比较的干扰。20 场景结果中，一局变化对应 5 个百分点；100 场景中，一局对应 1 个百分点。两组使用不同初态集合，成功率分别报告。
+
+
+
+
+\tightsection{方法}\label{sec:method}
+\tightsubsection{Lift ACT：输入、动作块与学习目标}
+Lift 实现基于固定版本的 ACT~\cite{act}，将 7 维关节位置与 2 维夹爪位置拼接为 9 维状态。两路图像经共享 ResNet-18 编码，输出长度为 20 的 7 维控制动作序列。7 维动作是环境的 OSC\_POSE 输入，经逆归一化和范围裁剪后执行，不作为关节角命令解释。\record{1}\record{2}
+
+记时刻 \(t\) 的状态为 \(s_t\in\mathbb{R}^{9}\)，双相机图像为 \(I_t\)，模型预测为
+\begin{equation}
+    \hat A_t=\pi_\theta(s_t,I_t,z)
+    =(\hat a_{t,0},\ldots,\hat a_{t,Q-1}),\qquad
+    Q=20,\quad \hat a_{t,j}\in\mathbb{R}^{7}.
+\end{equation}
+两路视觉特征与机器人状态共同提供当前场景的信息，动作块给出同一次预测中的连续控制目标。从结构上看，ACT 由条件变分自编码器（CVAE）与 Transformer 编码器—解码器组成：训练阶段通过 CVAE 后验分支从真实未来动作块中提取样式隐变量 \(z\)，吸收不同人类示范之间的多模态差异，避免确定性回归产生的均值模糊；部署推理时则将 \(z\) 固定为 0，仅需一次前向传播即可并行输出未来 20 步平滑动作。模型的表征维数为 128，使用 4 个注意力头，策略编码器、解码器与 CVAE 编码器各 2 层，前馈维数为 512，潜变量维数为 32。网络输出先恢复到动作原有尺度，再按环境接口的有效范围裁剪，随后写入动作队列。
+
+
+状态与动作的均值、标准差只由相应训练子集拟合，验证和测试复用该组统计量，标准差下限为 0.01。动作块不跨示范轨迹边界，短尾在归一化后补零，并以 \texttt{is\_pad} 排除填充位置。图像沿用示范数据集的 RGB 方向，不在策略中重复垂直翻转。训练损失为有效位置的动作 L1 与 10 倍 KL 项之和，验证使用部署时 \(z=0\) 的有效动作块 L1。\record{2}
+
+训练目标可按当前实现写为
+\begin{align}
+    \mathcal L_{\mathrm{act}}
+    &=\frac{\sum_{b=1}^{B}\sum_{j=0}^{Q-1}m_{b,j}
+    \lVert\hat a_{b,j}-a_{b,j}\rVert_1}
+    {d_a\sum_{b=1}^{B}\sum_{j=0}^{Q-1}m_{b,j}},\qquad d_a=7,\\
+    \mathcal L_{\mathrm{KL}}
+    &=\frac{1}{2B}\sum_{b=1}^{B}\sum_{\ell=1}^{32}
+    \left(\mu_{b,\ell}^{2}+\exp(v_{b,\ell})-1-v_{b,\ell}\right),\\
+    \mathcal L&=\mathcal L_{\mathrm{act}}+10\mathcal L_{\mathrm{KL}},
+\end{align}
+其中 \(m_{b,j}=1\) 表示该位置有真实动作目标，\(v\) 为潜变量的对数方差。动作误差在所有有效动作分量上取平均，KL 项先对潜变量维数求和、再对批内样本求平均，与实际训练实现保持一致。\record{2}
+
+CVAE 在训练时用包含目标动作的后验表征示范中的动作差异，验证和部署则使用 \(z=0\)，不向模型提供未来目标动作。归一化统计仅取训练子集，使验证数据不会通过均值和方差进入训练过程。尾部掩码也直接影响监督含义：轨迹结束后的补零只用于组成固定长度张量，不表示机器人应在这些位置执行零控制；损失排除这些位置，防止短轨迹尾部被当作真实行为反复学习。
+
+
+执行长度 \(K\) 表示重新预测前实际执行的动作数，与一次预测的 20 步动作块长度区分。策略每回合清空队列；执行长度对照固定同一训练种子 33 的 50 条示范模型，在 valid20 上分别执行前 1、5、10 步，关闭时间集成。该组执行长度对照统一采用训练 2,000 步的模型权重进行评测。\record{1}
+
+每次重规划只取预测序列的前 \(K\) 个动作，队列用尽后再读取新的观测。小 \(K\) 更频繁地依据当前图像调整动作，大 \(K\) 则在两次观测之间连续执行更长的预测前缀。后一方式会使后续动作更多依赖较早的观测，因而执行长度与预测动作块长度需分开设置。
+
+每回合重置时清空动作队列，保证上一初态的未执行动作不会进入下一回合。关闭时间集成也使本组比较只取当前预测块的前缀，不把多个历史预测对同一时刻的融合混入 \(K\) 的作用。
+
+
+\tightsubsection{ACT++ v2：保持监督与接口校准}
+前期工作建立了两代单视角 ACT 基线：其一为早期复用 Lift 轻量化结构的\textbf{旧版 Lift-ACT（old166）}，其沿用 128 维表征、2 层编解码，仅用 166 条公开示范，未做纠偏与保持监督；其二为升级后的\textbf{基础 ACT（种子 33，25k）}，采用 256 维表征、4 层编码与 CVAE + 1 层解码、ImageNet 预训练 ResNet-18、动作块 16/执行 4，训练集为 166 条公开示范加 10 条人工鼠标纠偏。该基础 ACT 在 2D 上表现大幅提升，但直接迁移至 Panda 3D 仍暴露出三项核心瓶颈：末级特征图仅 \(3\times3\) 分辨率偏粗、缺乏到位后静止保持样本导致高覆盖区易过推，以及 2D 与 Panda 3D 之间存在视觉投影偏差与底层伺服追踪滞后。为此，本课题采取“先校准系统接口与保持监督（ACT++ v2），再升级双视角闭环策略（Route A）”的递进路线，主要演进见表~\ref{tab:pusht-evolution}。
+
+\begin{table}[H]
+    \centering\small
+    \caption{推 T 纯视觉策略的三阶段演进与核心改进}\label{tab:pusht-evolution}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{4.1cm}L@{}}
+        \toprule
+        \textbf{策略版本} & \textbf{观测与视觉特征} & \textbf{关键结构与控制改进} & \textbf{解决的核心痛点} \\
+        \midrule
+        基础 ACT（种子 33） & 单帧全局 \(96\times96\)；标准 ResNet-18（\(3\times3\)） & 1 层解码器；绝对目标；166 公开 + 10 纠偏；20 Hz 伺服 & 相比旧版 Lift-ACT 提升容量与纠偏，但 Panda 3D 存在投影偏差与伺服滞后 \\
+        一阶 ACT++ v2 & 连续 2 帧；ResNet-18 改步幅（\(6\times6\) 特征） & 4 层 Pre-LN 解码；绝对目标；静止保持监督；OSC 50 Hz 校准 & 消除 Sim-to-Sim 投影与追踪误差，抑制到位后误推 \\
+        二阶 Route A（v2/v3） & 连续 2 帧全局 + 目标区裁剪双视角（\(96\times96\times6\)） & 双路独立 ResNet-18；每 4 步重规划；DAgger 恢复与保持蒸馏 & 放大目标区轮廓细节并具备绕行纠偏能力，突破 90\% 覆盖率 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+早期 ACT++ v2 在动作预测之外补充到位后的静止保持监督。\texttt{Hold@96.0\%} 筛选高覆盖且推杆不与 T 块几何穿透的静止姿态，将 16 步目标动作都设为当前位置，并使保持窗口的有效掩码覆盖完整动作块。\texttt{FineTail} 对公开轨迹末 25 帧与人工纠偏的高覆盖阶段增加采样。上述配置属于 25k/50k 阶段；其批内配比及训练扩展见附录。\record{3}
+
+视觉骨干将 ResNet-18 的 layer4 步幅改为 \((1,1)\)，在 \(96\times96\) 输入上保留 \(6\times6\) 空间特征。v2 使用绝对目标位置与 BatchNorm，配合验证前的运行统计重校准。Panda 接口同时提供规范化投影与 OSC 校准：原伺服为 20 Hz、\(k_p=280\)，校准预设为 50 Hz、\(k_p=1000\)、阻尼比 0.95、前馈系数 0.40。上述参数作为一组控制预设进行比较。\record{3}\record{5}
+
+保持窗口补充的是到位后的动作监督。若数据只包含持续推进的轨迹，末段附近的监督仍可能给出较大的目标位移；将高覆盖静止状态重复为有效动作目标，则明确给出当前位置应继续保持的训练样本。\texttt{FineTail} 通过提高轨迹末段的出现频度，使批内更常见到接近目标的状态。两者分别改变监督目标与采样分布，早期配置同时启用，结果按该组合解释。
+
+Panda 接口还需处理策略平面坐标与机械臂实际末端位置之间的映射。策略给定相同目标时，投影方式、跟踪增益、阻尼和前馈都会影响接触点到达的过程。图~\ref{fig:servo}展示独立接口诊断结果：原预设的跟踪误差为 9.64 mm，校准加前馈的预设为 0.61 mm。该独立诊断与 100 场景动态测试采用不同评测条件。\record{3}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/sim2sim_diagnostics.png}
+    \caption{Panda 控制接口诊断}\label{fig:servo}
+\end{figure}
+
+
+\tightsubsection{Route A：规范化观测下的双视角闭环策略}
+Route A v3 的每个观测时刻由同一张 \(512\times512\) 规范化画布构造两路图像：全局画布缩放为 \(96\times96\)，中心区域 \([146\!:\!366,146\!:\!366]\) 裁剪后再缩放为 \(96\times96\)。两路 RGB 图像沿通道维拼接，单帧为 \((96,96,6)\)；最近两帧与对应的两步末端平面坐标一起输入策略。网络输出未来 16 步二维绝对目标位置，动作队列只保留前 4 步，随后基于更新后的观测重规划。\record{4}\record{5}
+
+全局视图覆盖推杆、物体与目标的整体相对位置，固定目标裁剪在相同分辨率下提供更细的目标区域轮廓。两帧输入还保留相邻观测之间的状态变化，使当前图像与末端位置带有短时历史。两路视图均由同一规范化画布派生；两路骨干分别编码全局与裁剪内容后，再与末端坐标共同参与动作预测。
+
+预测的绝对位置先在策略坐标系中解释，再由 Panda 封装完成实际跟踪。16 步预测与 4 步执行形成重复的闭环循环：执行前缀、更新图像和末端状态、再次预测。相较单次执行完整动作块，这一方式在推杆绕行和接近目标时更快引入新的反馈。
+
+
+Panda 的对齐（\texttt{aligned}）观测基于仿真中的物体与目标几何轮廓绘制规范化画布，并绘入末端位置。演示录像另由顶视、侧视相机画面组成。策略网络的输入不含显式 T 块位姿向量、覆盖率或接触计数；观测生成阶段仍使用仿真几何信息。图~\ref{fig:route-pipeline}中的虚线分支表示演示录像。\record{5}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm,
+    box/.style={draw=black!55,rounded corners=1.5pt,fill=black!3,align=center,text width=3.2cm,minimum height=1.05cm,font=\small},
+    flow/.style={-{Latex[length=2mm]},thick,draw=black!70}]
+\node[box] (geom) {仿真几何轮廓\\与末端位置};
+\node[box,right=of geom] (canvas) {\(512\times512\)\\规范化画布};
+\node[box,right=of canvas] (views) {全局图像与目标裁剪\\两帧 \(96\times96\times6\)};
+\node[box,right=of views] (act) {ACT++ 双视角网络\\并输入末端平面坐标};
+\node[box,below=8mm of act] (chunk) {预测 16 步绝对位置\\实际执行前 4 步};
+\node[box,left=of chunk] (servo) {Panda OSC 伺服\\更新仿真状态};
+\node[box,left=of servo] (video) {顶视与侧视相机\\用于演示录像};
+\draw[flow] (geom)--(canvas); \draw[flow] (canvas)--(views); \draw[flow] (views)--(act);
+\draw[flow] (act)--(chunk); \draw[flow] (chunk)--(servo);
+\draw[flow] (servo.south) -- ++(0,-4mm) -| (geom.south);
+\draw[dashed,draw=black!55] (geom.west) -- ++(-3mm,0) |- (video.west);
+\end{tikzpicture}
+\caption{Route A 观测与执行流程}
+\label{fig:route-pipeline}
+\end{figure}
+
+双视角 Route A 分两阶段训练：第一阶段使用教师示范与恢复数据训练至第 58,000 步得到 \textbf{Route A v2}；随后进一步补充绕行恢复、DAgger 与双视角静止保持样本，从 58,000 步续训至 82,000 步得到最终主模型 \textbf{Route A v3}。v3 续训配置中批量大小为 64，主体与视觉骨干初始学习率分别为 \(2.5\times10^{-5}\) 和 \(8\times10^{-6}\)。双视角网络使用两套图像骨干、256 维表征、8 个注意力头及各 4 层策略编码器、解码器和 CVAE 编码器。状态与绝对位置动作使用训练集拟合的均值与标准差进行标准化，训练对有效动作使用 L1+KL 损失；v3 续训的 KL 最大权重为 1，预热步数为 0。\record{4}\record{5}
+
+Route A 依次按开发集的过程90与过程95成功数之和、终态95成功数、终态90成功数、平均终态覆盖率选模；并列时优先选择训练步数较早的候选。开发集最终选定的模型检查点为第 82,000 步。早期 ACT++ v2 的选模顺序见附录~\ref{app:config}。\record{4}\record{5}
+
+开发集用于候选模型选择，冻结测试集用于评价选定检查点。90\% 与 95\% 两档结果均予以保留，分别反映基本到位和较高精度的轮廓重合。
+
+为使视觉学生策略在仅输入图像条件下掌握全向绕行、边界脱困与终态停稳能力，Route A v3 采用由特权状态规划器向纯视觉策略进行知识蒸馏的数据构造管线（各部分批内采样配比及参数见附录~\ref{app:config}）：\record{4}\record{5}
+\begin{itemize}
+    \item \textbf{状态 MPC 教师示范（批内占比 42\%）}：在 2D 物理仿真中构建基于接触几何前瞻规划的确定性状态模型预测控制教师（State-MPC Teacher），针对独立训练初态离线生成高精度推挤轨迹（严格排除全部开发集与冻结测试集种子），提供大曲率绕行与精准贴合范例；
+    \item \textbf{绕行与靠墙恢复示范（批内占比 20\%）}：专门筛选推杆位于 T 块不利一侧需大幅绕行换边、或 T 块紧贴桌面边缘易卡死的典型难例状态，由状态教师生成专项绕行脱困与回推轨迹；
+    \item \textbf{接管式 DAgger 纠偏数据（批内占比 22\%）}：先令上一轮双视角学生策略在独立场景中闭环运行，当其出现停滞或偏离轨道趋势时由状态教师原地接管并完成恢复，仅保留教师接管后的纠偏动作片段，直接弥补离线模仿学习在边界状态下的分布偏移；
+    \item \textbf{双视角静止保持样本（批内占比 16\%）}：在覆盖率不低于 96\% 且推杆靠近 T 块而不发生几何穿透的高覆盖终态下，渲染全局与目标区裁剪双视角图像并将 16 步未来动作目标全部设为当前推杆位置，强化模型到位后的停手稳态保持。
+\end{itemize}
+
+
+\tightsubsection{扩展抓取：按偏航对齐腕部}
+脚本控制按接近、下降、夹取、抬升、搬运和释放顺序执行。对齐组在接近前读取物体偏航，使夹爪沿短边闭合；固定腕部组保持原朝向。两组沿用相同初态、搬运顺序及控制预算。以下扩展抓取结果均来自该脚本控制器。\record{6}
+
+双臂任务使用三件 \(112\times34\times44\) mm 长方体，在工作区之间按 A$\to$B$\to$A 依次搬运，物体位置加入 \(\pm10\) mm 平面扰动并在 \([-180^\circ,180^\circ)\) 内独立采样偏航角。每次仅一只机械臂执行抓放，另一只停放；长宽差异使固定夹爪朝向在某些初态下对应不利的闭合方向，对齐组则根据物体当前偏航调整腕部，让夹爪沿短边闭合。持续抬升判据首先检查物体是否被有效持住，放置判据再检查释放后的位置与高度，从而通过物体级“持续抬升”与“抬升且放置达标”之差定位抓起后放置是否达标。\record{6}
+
+
+
+
+\tightsection{实验结果与分析}\label{sec:results}
+\tightsubsection{Lift：示范数量与执行长度}
+示范数量实验的每组均含 5 个训练种子，每个模型评测同一组 60 个初态，即每组 300 回合。表~\ref{tab:lift-data}中成功率以 0--1 比例表示，均值和样本标准差按种子统计；完成步数仅统计成功回合。成功率均值、样本标准差与完成步数均基于 5 个训练种子的闭环评测结果统计。\record{1}
+
+\begin{table}[H]
+		\centering\small
+		\caption{示范数量对 Lift 表现的影响}\label{tab:lift-data}
+    \begin{tabularx}{\textwidth}{@{}*{5}{C}@{}}
+			\toprule
+			\textbf{示范数} & \textbf{训练种子数} & \textbf{成功率均值} & \textbf{样本标准差} & \textbf{完成步数均值} \\
+			\midrule
+			20 & 5 & 0.950 & 0.033 & 65.60 \\
+			50 & 5 & 0.950 & 0.031 & 63.79 \\
+			\bottomrule
+		\end{tabularx}
+\end{table}
+
+两组成功率均值均为 0.950；50 条示范组的成功回合平均完成步数为 63.79，20 条组为 65.60。从物理过程看，Lift 任务桌面与方块尺寸固定、场景几何变化主要来自有限平面位置扰动，20 条优质人类示范已足以覆盖抓取—抬升的关键接触模态，因此成功率在 20 条处即已接近饱和；将示范增至 50 条的收益主要体现在动作平滑度与到位速度提升，使成功回合平均完成步数缩短了 1.81 步。
+
+完成步数相差 1.81 个控制步，按本任务 20 Hz 的策略频率约为 0.09 s。由于完成步数包含 20 步持续保持窗口，这一差值反映成功轨迹从接近到完成全部判据的总用时变化，不能直接分配到夹取或抬升的某一阶段。五个种子的成功率样本标准差分别为 0.033 与 0.031，说明不同随机初始化下的训练稳定性同样接近。
+
+图~\ref{fig:lift-data}的散点表示五个训练种子，菱形与误差线表示成功率均值及样本标准差；成功回合的完成步数比较见表~\ref{tab:lift-data}。\record{1}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=0.78\linewidth]{figures/data_size.png}
+    \caption{Lift 示范数量对照}\label{fig:lift-data}
+\end{figure}
+执行长度实验固定采用 50 条示范、种子 33、训练 2,000 步的模型，每组使用 valid20 的 20 个初态，并关闭时间集成。表~\ref{tab:lift-k}的成功率采用比例，完成步数的单位为控制步，仍只统计成功回合。\record{1}
+
+\begin{table}[H]
+		\centering\small
+		\caption{Lift 执行长度 \(K\) 对照（训练种子 33，每组 20 个回合）}\label{tab:lift-k}
+    \begin{tabularx}{\textwidth}{@{}*{4}{C}@{}}
+			\toprule
+			\textbf{执行长度 \(K\)} & \textbf{回合数} & \textbf{成功率} & \textbf{完成步数} \\
+			\midrule
+			1 & 20 & 1.000 & 59.30 \\
+			5 & 20 & 1.000 & 58.20 \\
+			10 & 20 & 0.950 & 58.84 \\
+			\bottomrule
+		\end{tabularx}
+\end{table}
+
+\(K=1\) 与 \(K=5\) 均完成全部 20 个回合；\(K=10\) 完成 19/20 个回合。\(K=5\) 的平均完成步数为 58.20，为本次比较的最低值。这体现出动作块前缀长度的典型权衡：\(K=1\) 每步重规划虽然反应最灵敏，但频繁切换独立预测块易在局部产生微小指令抖动，略微拖慢接近速度；\(K=10\) 单次开环执行半个动作块，在夹爪接近方块的敏感阶段难以及时修正位姿偏差，导致 1 例超时失败；而 \(K=5\) 在动作连贯性与闭环修正频率之间取得最佳平衡。
+
+在全部成功的两组之间，\(K=5\) 比 \(K=1\) 少 1.10 步，约合 0.055 s。\(K=10\) 的平均完成步数虽然为 58.84，但该均值仅由 19 个成功回合构成，另一个失败回合没有进入完成步数的分母。因此，\(K=10\) 的 58.84 步与 \(K=1\) 的 59.30 步采用不同数量的成功回合计算。图~\ref{fig:lift-k}左侧为成功率，右侧为成功回合平均完成步数。\record{1}
+
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=0.96\linewidth]{figures/execution_ablation.png}
+    \caption{Lift 执行长度对照}\label{fig:lift-k}
+\end{figure}
+
+\tightsubsection{推 T：2D 冻结测试}
+表~\ref{tab:pusht-2d} 汇总旧版 Lift-ACT（old166）、基础 ACT（种子 33）、早期 ACT++ v2 与双视角 Route A（v2/v3）的不同预算结果。25k 同种子对照中，基础 ACT 的过程 90/95 分别为 72\%/50\%，ACT++ v2 为 66\%/34\%；ACT++ v2 50k 的终态 90 为 68\%，Route A v2、v3 分别为 82\%、86\%。\record{3}\record{4}
+2D 冻结测试采用 910000--910049 共 50 个场景，每回合 300 步。表~\ref{tab:pusht-2d}中 \(H\) 表示过程连续 10 步达标，\(F\) 表示末 10 步保持；“--”表示该早期配置未统计此项，漂移一列为回合数。\record{3}\record{4}
+
+\begin{table}[H]
+    \centering\small
+    \caption{2D 推 T 50 个冻结场景的结果（成功率为百分比）}\label{tab:pusht-2d}
+    \begin{tabularx}{\textwidth}{@{}p{4.35cm}*{6}{C}@{}}
+        \toprule
+        \textbf{模型} & \textbf{更新步数} & \textbf{\(H_{.90}\)} & \textbf{\(F_{.90}\)} & \textbf{\(H_{.95}\)} & \textbf{\(F_{.95}\)} & \textbf{漂移/回合} \\
+        \midrule
+        旧版 Lift-ACT（old166） & 50k & 36\% & 8\% & 8\% & -- & 14 \\
+        基础 ACT（种子 33） & 25k & 72\% & 66\% & 50\% & -- & 3 \\
+        ACT++ v2（种子 33） & 25k & 66\% & 64\% & 34\% & 30\% & 1 \\
+        ACT++ v2（种子 33） & 50k & 72\% & 68\% & 42\% & 40\% & 2 \\
+        Route A v2（种子 33） & 58k & 82\% & 82\% & 78\% & 76\% & 0 \\
+        Route A v3（种子 33） & 82k & 86\% & 86\% & 74\% & 74\% & 0 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+图~\ref{fig:history-2d}展示早期 2D 配置，最右列为 ACT++ v2 种子 33 的 50k 阶段结果。蓝、绿、橙依次表示过程 90、终态 90 和过程 95；最右列的 42\% 对应过程 95，终态 95 为表~\ref{tab:pusht-2d}所列的 40\%。\record{3}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/compare_2d_improved.png}
+    \caption{2D 推 T 历史配置对照}\label{fig:history-2d}
+\end{figure}
+
+
+与 ACT++ v2 50k 相比，Route A v3 的过程 90 与终态 90 均提高，漂移失败由 2 次降为 0 次。在 50 个 2D 场景中，ACT++ v2 50k 分别有 36/50 局过程达标、34/50 局终态保持，Route A v3 则有 43/50 局同时满足两项条件。对于表中前两代基线的显著差距，首行\texttt{旧版 Lift-ACT（old166）}仅采用 128 维轻量网络与 166 条纯推挤示范，虽能将物体短暂推入 90\% 区间（36\%），却因到位后缺乏纠偏与止推意识发生 14 次漂移，终态 90 跌至 8\%；第二行\texttt{基础 ACT（种子 33）}扩大网络宽度至 256 维、加入 10 条人工纠偏样本并缩短执行前缀至 4 步后，终态 90 跃升至 66\%、漂移降至 3 次。此外，\texttt{ACT++ v2} 在相同 25k 预算下 2D 达标率略低于\texttt{基础 ACT}（66\% 对 72\%），是因为其将解码器加深至 4 层、空间特征加密 4 倍且混合了 12\% 静止保持样本，在 25k 时尚未在 2D 充分收敛；但该阶段已将 2D 漂移压低至 1 次，且在 Panda 3D 上直接实现跨越式提升，续训至 50k 后其 2D 终态保持率（68\%）亦反超基础 ACT。
+
+
+95\% 阈值下，Route A v2 的过程与终态结果为 78\%、76\%，v3 为 74\%、74\%。终态保持分别对应 38/50 与 37/50 局，过程达标分别为 39/50 与 37/50 局。v3 增加了 90\% 阈值下的成功场景，但 95\% 阈值下的持续保持少于 v2；图~\ref{fig:history-2d}展示此前 ACT/ACT++ 配置的变化。
+
+
+\tightsubsection{推 T：Panda 3D 的 20 场景与 100 场景}
+表~\ref{tab:pusht-3d}使用 753000--753019 共 20 个冻结场景，均执行 300 个策略控制步并设 \texttt{auto\_lift=False}。其中首行\texttt{基础 ACT}即与表~\ref{tab:pusht-2d}同源的种子 33 第 25k 检查点（运行于未校准原接口）；后续配置均包含投影与伺服调整，各行按整体系统配置解释。\record{3}\record{4}
+
+\begin{table}[H]
+    \centering\small
+    \caption{Panda 3D 20 个冻结场景的结果}\label{tab:pusht-3d}
+    \begin{tabularx}{\textwidth}{@{}p{4.1cm}*{5}{C}@{}}
+        \toprule
+        \textbf{模型（种子 33）} & \textbf{更新步数} & \textbf{\(H_{.90}\)} & \textbf{\(F_{.90}\)} & \textbf{\(H_{.95}\)} & \textbf{\(F_{.95}\)} \\
+        \midrule
+        基础 ACT & 25k & 20\% & 10\% & 0\% & 0\% \\
+        ACT++ v2 & 25k & 80\% & 80\% & 40\% & 35\% \\
+        ACT++ v2 & 50k & 85\% & 80\% & 55\% & 45\% \\
+        Route A v2 & 58k & 85\% & 85\% & 75\% & 65\% \\
+        Route A v3 & 82k & 85\% & 80\% & 65\% & 65\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+20 场景中，基础 ACT 与 ACT++ v2 的 25k 行采用相同的训练更新预算，在完成视觉投影与伺服校准及保持监督补充后，过程 90 从 4/20 提高到 16/20，终态 90 从 2/20 提高到 16/20；ACT++ v2 续训至 50k 后，过程 90 升至 17/20，终态 90 保持 16/20，高阈值指标进一步提升。值得注意的是，在这组仅 20 局（每局占 5 个百分点）的小样本测试集上，Route A v3 的离散保持率虽与 v2 互有胜负（\(F_{.90}\) 为 80\% 对 85\%，\(H_{.95}\) 为 65\% 对 75\%，\(F_{.95}\) 同为 65\%），但实际连续质量指标大幅上升——平均最大覆盖率由 v2 的 0.8301 提升至 \textbf{0.9189}，平均末步覆盖率由 0.8197 提升至 \textbf{0.8926}。逐局剖析表明：v3 成功救回了 v2 中两个全程未碰入目标的 0\% 失败初态（场景 753006 末步 0.969、753011 末步 0.961），使完全失败回合数从 3 局降为 1 局；其离散计数略少的原因主要是受小样本单局敏感度影响——仅 1 局在峰值达 0.980 后因末段微调过推发生回落（场景 753000 末步降至 0.680），以及个别场景（如 753009 末步 0.981）在临近结束前才跨入 95\%、连续保持不足 10 步。因此总体而言，v3 的绕行覆盖能力更强，而在样本量更大的 100 场景独立测试集（表~\ref{tab:pusht-100}）中 v3 则全面超越了 v2。
+
+图~\ref{fig:history-3d}对比早期 Panda 接口与策略配置。图中“0/60”对应 25k 阶段的三种子汇总，右端 50k 配置在 20 场景中有 1 次漂移失败；校准参数按整组预设比较。\record{3}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/panda_ablation_ladder.png}
+    \caption{Panda 3D 历史配置对照}\label{fig:history-3d}
+\end{figure}
+
+进一步对比从 50k 单视角演进至 82k 双视角 Route A 的整体增益，图~\ref{fig:routeA-evo}汇总了两组冻结集上的主要指标。引入“全局 + 目标区裁剪”双路输入后，高精度的 95\% 阈值指标与平均末步覆盖率均获得大幅抬升（2D 末步覆盖均值由 72.9\% 升至 90.3\%，Panda 20 由 81.1\% 升至 89.3\%）。
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/routeA_evolution_2d_panda.png}
+    \caption{从单视角 50k 到双视角 Route A 82k 在 2D 与 Panda 3D 冻结集上的演进对比}\label{fig:routeA-evo}
+\end{figure}
+
+独立的 100 场景配对对照采用 767000--767099，各条件均执行 300 个策略控制步。表~\ref{tab:pusht-100}前三行使用同一 50k 策略，其中 guard 与 continuation 额外读取仿真真值状态与覆盖率触发规则；Route A 两行则仅依赖规范化视觉输入端到端运行。\record{4}\record{8}
+
+\begin{table}[H]
+    \centering\small
+    \caption{Panda 3D 100 个配对场景的整体配置对照}\label{tab:pusht-100}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{2.9cm}*{5}{C}@{}}
+        \toprule
+        \textbf{方案} & \textbf{推理输入依赖} & \textbf{步数} & \textbf{\(H_{.90}\)} & \textbf{\(F_{.90}\)} & \textbf{\(H_{.95}\)} & \textbf{\(F_{.95}\)} \\
+        \midrule
+        ACT++ v2 单视角基线 & 纯视觉（单视角） & 50k & 78\% & 73\% & 35\% & 32\% \\
+        几何短推 + 达标保护（guard） & 图像 + 仿真真值规则 & 50k & 78\% & 78\% & 59\% & 58\% \\
+        再加停滞续行（continuation） & 图像 + 仿真真值规则 & 50k & 83\% & 83\% & 63\% & 62\% \\
+        Route A v2 & 纯视觉（双视角） & 58k & 90\% & 84\% & 80\% & 75\% \\
+        Route A v3 & 纯视觉（双视角） & 82k & 93\% & 85\% & 79\% & 74\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+该 100 场景记录中，纯视觉端到端的 Route A v3 不仅相对 50k 单视角基线将过程 90 提高 15 个百分点、终态 90 提高 12 个百分点（平均终态覆盖率由 0.8066 升至 0.9023，平均跟踪误差由 2.50 mm 降至 1.35 mm），而且在不依赖任何特权仿真规则的条件下全面超越了读取真值的 \texttt{guard + continuation} 组合（过程 90 高 10 个百分点、过程 95 高 16 个百分点）。95\% 阈值下，v2 的过程/终态为 80\%/75\%，v3 为 79\%/74\%。该比较涉及数据、视觉输入、控制接口与训练预算的共同变化，结果对应整体配置。\record{4}
+
+同一 50k 策略的规则比较有助于区分执行侧的变化。达标保护使终态 90 从 73/100 提高到 78/100，同时过程 90 仍为 78/100；在此基础上加入停滞续行后，两项均为 83/100。规则通过读取仿真位姿或覆盖率决定何时保护、何时延长执行，与 Route A 的网络输入和训练方式不同，作为独立条件列出。其判据见附录~\ref{app:supplement}。
+
+Route A v3 的 93 个过程 90 成功回合中，85 个满足末 10 步保持条件，8 个未满足终态 90 条件；95\% 阈值下，过程达标与终态保持相差 5 局。较高的过程达标数仍需与末段保持一并评价。
+
+与 v2 比较，v3 的过程 90 增加 3 局、终态 90 增加 1 局，而过程 95 与终态 95 各减少 1 局。20 场景测试中的终态 90 也由 17/20 变为 16/20。
+
+
+\tightsubsection{扩展抓取：固定腕部与偏航对齐}
+表~\ref{tab:grasp}汇总双臂三物体扩展抓取的配对对照结果，分子、分母分别为成功数和评测数。“整局完成”以 30 个初态为分母，后两列以 90 件物体为分母；放置容差与控制预算沿用第~\ref{sec:setup}~节的任务定义。\record{6}
+
+\begin{table}[H]
+    \centering\small
+    \caption{双臂三物体扩展抓取的配对对照：整局与物体指标分别统计}\label{tab:grasp}
+    \begin{tabularx}{\textwidth}{@{}p{3.0cm}*{4}{C}@{}}
+        \toprule
+        \textbf{任务} & \textbf{腕部设置} & \textbf{整局完成} & \textbf{持续抬升} & \textbf{抬升且放置达标} \\
+        \midrule
+        双臂三物体 & 固定 & 6/30 & 53/90 & 53/90 \\
+        双臂三物体 & 偏航对齐 & 30/30 & 90/90 & 90/90 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+双臂三物体的整局完成率由 6/30 提升至 30/30，增加 80 个百分点。整局指标比物体指标更严格：固定腕部组共有 53/90 件物体同时满足持续抬升与放置条件，但整局仅完成 6/30 局，因为同一回合内任一物体抓取失败都会导致所在整局失败；偏航对齐后，全部 30 局共 90 件物体均完成抬升与放置。物体均平放于预先分开的工作区，控制器读取仿真位姿后顺序执行抓放。\record{6}
+
+双臂固定腕部组成功抬升的 53/90 件物体均满足放置条件。在物体初始夹角超过 \(60^\circ\) 的子集中，固定腕部为 0/31，偏航对齐为 31/31，与按短边调整夹爪的设计预期相符。
+
+两组沿用相同阶段脚本和动作预算，区别仅在于腕部朝向设置。物体位姿由仿真器提供，工作区和搬运顺序已经给定，因此本组比较针对已知位姿下的顺序抓放。
+
+
+\tightsubsection{代表性轨迹与失败类型}
+Lift 的高度轨迹覆盖成功、从未跨过高度阈值、短暂抬升但未保持和执行长度 \(K=10\) 超时等情况。成功条件同时要求高度和持续时长，短暂越过 4 cm 不直接记为成功。图~\ref{fig:lift-success} 展示原始成功录像中的若干帧，图~\ref{fig:lift-height} 用于对照不同高度轨迹。
+
+图~\ref{fig:lift-success}为成功案例 demo\_7 的双相机录像帧，时间标记沿用原始录像，展示接近、夹取与抬升。图~\ref{fig:lift-height}的虚线表示 4 cm 阈值，成功轨迹在越过 4 cm 后继续升高；demo\_186 虽短暂越过阈值，但未完成连续 20 步保持。\(K=10\) 的 demo\_36 接近抬升阈值后回落，并在预算内未完成任务。未抬起、短暂抬升和超时由此对应不同的轨迹形态。\record{1}\record{10}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=0.82\linewidth]{figures/success_demo_7.png}
+    \caption{Lift 成功案例 demo\_7}\label{fig:lift-success}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \reportimage[width=0.90\linewidth]{figures/case_height_traces.png}
+    \caption{Lift 成功与失败高度轨迹}\label{fig:lift-height}
+\end{figure}
+
+推 T 同时报告过程与末段保持，可区分“曾经连续达标”和“持续到回合结束”。早期 ACT++ v2 50k 的代表性覆盖率曲线见图~\ref{fig:history-traces}，展示该阶段在2D与Panda环境中的具体轨迹。
+
+四个推 T 案例分别对应 Panda 753011、753019 与 2D 910006、910005，每个子图对比基础 ACT、ACT++ v1（采用相对增量动作的早期过渡版本）、早期保持配置（\texttt{Hold@93.5\%}，即较低阈值静止保持）与种子 33 的 50k 单视角模型。Panda 753019 中，基线曲线在后半程多次回落，50k 曲线到达高覆盖后维持在 95\% 阈值上方。2D 910006 中，v1 与 \texttt{Hold@93.5\%} 配置未形成持续高覆盖，50k 单视角模型则在后半程保持较高覆盖。图中横轴为策略控制步。\record{3}\record{10}
+
+\begin{figure}[H]
+    \centering
+    \reportimage[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/case_coverage_improved.png}
+    \caption{推 T 历史配置覆盖率轨迹}\label{fig:history-traces}
+\end{figure}
+
+这些案例反映了失败发生的阶段：Lift 有从未达到抬升高度或短暂离桌后回落，推 T 有进入目标后末段覆盖率下降。阶段分类依据高度和覆盖率轨迹，各类情况的发生频率以相应结果表为准。
+
+
+
+
+\tightsection{讨论}\label{sec:discussion}
+\tightsubsection{从预测误差到任务完成的评价链路}
+本项目的记录说明，监督动作误差、控制跟踪误差与任务成功率分别刻画闭环系统中的不同环节。有效动作 L1 衡量预测与示范目标的接近程度，Panda 跟踪误差衡量执行端对平面目标的实现程度，持续抬升和覆盖率窗口才决定任务是否完成。一个环节的数值改善，需要结合后续环节的实际结果才能解释其任务意义。
+
+Lift 的两类对照区分了训练数据与执行方式：示范数量实验采用五个种子的模型，执行长度实验固定模型，只改变 \(K\)。后者出现失败时，成功回合平均用时的分母随之变化，比较时需连同成功数解释。
+
+推 T 首次连续达标后仍执行到 300 步，因此策略需要学会到位后的保持动作。静止保持样本将高覆盖状态的动作目标设为当前位置，目标区域裁剪保留更细的局部轮廓，每 4 步重规划持续引入新的观测。控制校准则用于减小平面目标到实际末端运动的偏差。
+
+\tightsubsection{阈值、保持窗口与数据标签的一致性}
+训练标签若只看峰值，会保留到位后失守的轨迹。附录~\ref{app:supplement}的 264 条短推分支中，80 条曾达到 95\% 覆盖；其中 45 条未在末段持续达标，另 3 条未满足纠偏增益要求。两类共 48 条，占峰值达标分支的 \(48/80=60\%\)，在清洗时被隔离。\record{7}
+
+30 个初态的开发对照中，清洗后的终态 95 从 20/30 变为 21/30，终态 90 从 27/30 变为 26/30。终态 95 的配对自助法（bootstrap）95\% 置信区间为 $-6.7$ 至 $+13.3$ 个百分点，开发集选模未触发配置替换。该轮在线对照在高阈值下净增加一局，同时在 90\% 阈值下少一局，开发选择未确定最终配置。\record{7}
+
+
+\tightsubsection{观测条件与结果的适用范围}
+Route A 的规范化画布由仿真几何轮廓生成，图像中的物体与目标边界直接对应仿真状态。网络不直接接收 T 块位姿向量，观测构造仍依赖这些几何信息。若使用真实相机输入，还需要完成轮廓识别、目标投影与坐标配准，这些处理产生的误差未包含在当前仿真评价中。
+
+扩展抓取使用仿真物体位姿和预先分开的工作区，双臂按顺序交替动作。配对结果支持在这组平放盒状物体及位置、偏航扰动下调整腕部朝向；同时双臂操作和位姿估计误差未纳入该对照。
+
+\tightsubsection{跨任务共性启示}
+综合 Lift、推 T 与双臂抓取三组实验，可以得到四条具有一般性的机器人操作控制规律：
+\begin{enumerate}
+    \item \textbf{动作分块长度需匹配接触敏感度}：在 Lift（\(K=5\) 优于 \(K=10\)）与推 T Route A（\(K=4\) 配合 16 步预测）中均表明，较短的执行前缀既能利用动作块的时序平滑性，又能及时引入新视觉反馈以防止接触阶段开环失稳。
+    \item \textbf{训练监督与标签定义必须与终态判据一致}：推 T 早期基线的高漂移率与清洗审计中 60\% 峰值达标分支被隔离均说明，只按过程峰值监督会纵容策略到位后误推；将静止保持样本纳入训练集与终态保持指标对齐，是提升长程稳定性的关键。
+    \item \textbf{底层控制与视觉对齐决定策略迁移上限}：Panda 3D 的 Sim-to-Sim 校准实验证明，当底层 OSC 追踪滞后近 10 mm 或观测投影发生偏移时，上层视觉策略无论如何训练都难以发挥潜力；先校准接口再优化模型，往往事半功倍。
+    \item \textbf{几何先验对齐可显著简化操作复杂度}：双臂抓取的偏航对齐实验将整局成功率从 6/30 提升至 30/30，直观说明在接触前主动消弭朝向错位比盲目增加动作重试更加高效。
+\end{enumerate}
+
+
+\tightsection{结论}\label{sec:conclusion}
+Lift 的五种子固定初态对照中，20 条与 50 条示范的成功率均值均为 0.950，成功回合的平均完成步数分别为 65.60 和 63.79。同一模型在 20 个固定验证初态上的执行长度对照中，\(K=5\) 完成 20/20 个回合，平均完成步数为 58.20，为三组最低。
+
+在基于仿真几何绘制的规范化图像条件下，推 T 的 Route A v3 在 100 个配对 3D 初态上达到过程 90 成功率 93\%、末 10 步保持率 85\%，高于同组 50k 单视角基线的 78\% 和 73\%。95\% 阈值下，v3 的过程与终态结果为 79\%、74\%，v2 为 80\%、75\%。
+
+脚本抓取的配对对照中，按物体偏航调整腕部后，双臂三物体完成 30/30 局。该结果对应已知仿真位姿下的顺序搬运，腕部朝向之外的阶段脚本与预算保持相同。
+
+
+
+
+\FloatBarrier\label{page:main-end}\clearpage\phantomsection\addcontentsline{toc}{section}{参考文献}
+
+\begin{thebibliography}{9}
+    \raggedright
+		\bibitem{robosuite} Zhu Y, Wong J, Mandlekar A, et al. robosuite: A Modular Simulation Framework and Benchmark for Robot Learning. arXiv:2009.12293, 2020. \href{https://doi.org/10.48550/arXiv.2009.12293}{doi:10.48550/arXiv.2009.12293}.
+		\bibitem{robomimic} Mandlekar A, Xu D, Wong J, et al. What Matters in Learning from Offline Human Demonstrations for Robot Manipulation. arXiv:2108.03298, 2021. \href{https://doi.org/10.48550/arXiv.2108.03298}{doi:10.48550/arXiv.2108.03298}.
+		\bibitem{act} Zhao T Z, Kumar V, Levine S, Finn C. Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware. Robotics: Science and Systems XIX, 2023. \href{https://doi.org/10.15607/RSS.2023.XIX.016}{doi:10.15607/RSS.2023.XIX.016}.
+		\bibitem{pusht} Chi C, Feng S, Du Y, et al. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. Robotics: Science and Systems XIX, 2023. \href{https://doi.org/10.15607/RSS.2023.XIX.026}{doi:10.15607/RSS.2023.XIX.026}.
+		\bibitem{mujoco} Todorov E, Erez T, Tassa Y. MuJoCo: A physics engine for model-based control. IEEE/RSJ International Conference on Intelligent Robots and Systems, 2012. \href{https://doi.org/10.1109/IROS.2012.6386109}{doi:10.1109/IROS.2012.6386109}.
+	\end{thebibliography}
+
+
+\clearpage
+\appendix
+\section{模型参数与实验环境配置}\label{app:config}
+\subsection{默认实现与运行配置}
+表~\ref{tab:network}汇总 Lift 默认配置与 Route A v3 运行阶段的核心模型及训练超参数，两者均采用 ImageNet 预训练视觉骨干。\record{2}\record{4}\record{5}
+
+\begin{table}[H]
+    \centering\small
+    \caption{Lift 默认配置与 Route A v3 运行参数}\label{tab:network}
+    \begin{tabularx}{\textwidth}{@{}p{4.8cm}LL@{}}
+        \toprule
+        \textbf{项目} & \textbf{Lift 默认配置} & \textbf{Route A v3 运行配置} \\
+        \midrule
+        状态 / 动作维数 & 9 / 7 & 2 / 2 \\
+        图像输入 & 双相机，各\(128\times128\) & 两帧，每帧\(96\times96\times6\) \\
+        视觉骨干 & 共享 ResNet-18 & 全局/裁剪各一套 ResNet-18 \\
+        表征维数 / 注意力头 & 128 / 4 & 256 / 8 \\
+        策略编码 / 解码 / CVAE 层数 & 2 / 2 / 2 & 4 / 4 / 4 \\
+        前馈维数 / 潜变量维数 & 512 / 32 & 1,024 / 32 \\
+        动作块 / 执行长度 & 20 / \(K=1,5,10\) & 16 / 4 \\
+        批量大小 & 16 & 64 \\
+        主体初始学习率 & \(1\times10^{-4}\) & \(2.5\times10^{-5}\) \\
+        骨干初始学习率 & \(1\times10^{-5}\) & \(8\times10^{-6}\) \\
+        权重衰减 / 梯度裁剪 & \(10^{-4}\) / 1 & \(10^{-4}\) / 1 \\
+        动作损失 / KL 权重 & 有效动作 L1 / 10 & 有效动作 L1 / 1 \\
+        配置中的训练更新步数 & 默认 2,000 & 58,000 续训至 82,000 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Lift 训练用包含动作目标的 CVAE 后验计算 KL，验证、推理使用 \(z=0\)，按有效动作 L1 选模。ACT++ v2 的25k公平预算与种子33从25k续训至 50k 的完整训练阶段分开记录；早期开发集依次按过程90成功数、终态90成功数、过程95成功数及平均终态覆盖率排序，并列时优先较早步数。其采样配比为公开数据68\%、人工纠偏20\%、静止保持12\%，公开分支以20\%概率采样末25帧。\record{2}\record{3}
+
+Route A v3 的恢复示范、DAgger与双视角保持数据的采样比例参数分别为0.20、0.22和0.16；高覆盖采样概率为0.35、阈值0.88，状态噪声标准差为2.5，轮廓增强概率为0.35。指数移动平均（EMA）最大衰减为0.995；验证前用40批数据重校准两路骨干的BatchNorm统计。每4,000步开发集评测的候选记录覆盖60k至82k，所选步数为82k。\record{4}\record{5}
+
+\subsection{训练步数与运行环境}
+Lift 执行长度对照固定采用 50 条示范、种子 33、训练 2,000 步的模型；长程训练检查点对应 10,000 步配置。Route A v3 最终模型对应种子 33，由第 58,000 步续训至第 82,000 步并在开发集上选定。\record{9}仿真环境统一基于 MuJoCo 3.2.7 与 robosuite 1.5.1，各实验阶段的硬件与软件环境见表~\ref{tab:environment}。
+
+\begin{table}[H]
+    \centering\small
+    \caption{各阶段实验硬件与软件环境}\label{tab:environment}
+    \begin{tabularx}{\textwidth}{@{}p{4.2cm}LL@{}}
+        \toprule
+        \textbf{实验阶段} & \textbf{设备与平台} & \textbf{软件版本} \\
+        \midrule
+        Lift 训练与评测 & RTX 4060 Laptop 8 GB；Windows & Python 3.9.21；PyTorch 2.6.0+cu126 \\
+        环境验证与推 T 早期训练 & RTX 4070 Ti SUPER；WSL2 & Python 3.10.22；PyTorch 2.5.1+cu121 \\
+        推 T 标签清洗与扩展抓取 & RTX 4060 Laptop 8 GB；Windows & Python 3.9.21；PyTorch 2.6.0+cu126 \\
+        Route A v3（82k）训练 & CUDA GPU & 与推 T 实验环境一致 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+
+\tightsection{状态规则与标签质量补充分析}\label{app:supplement}
+\subsection{几何短推、达标保护与停滞续行}
+表~\ref{tab:pusht-100}的\texttt{guard}使用仿真状态进行近目标几何短推和达标保护；\texttt{continuation}在此基础上增加一次停滞续行。其触发判据是在从未达到90\%时，自第61步起检查最近20步覆盖极差不超过2个百分点、T块与末端相对最新一步的最大平面偏移分别不超过4 mm、12 mm；首次满足时执行12步动作，之后恢复每次4步。相关判据利用仿真位姿与覆盖率，属于额外状态规则。该组使用同一50k ACT++权重，在767000--767099上得到终态90为73/100、78/100、83/100，终态95为32/100、58/100、62/100。\record{8}
+
+\subsection{48 条可疑正例的组成}
+Panda短推分支共264条，其中80条曾达到95\%覆盖率。逐条标签记录中，45条在末段未持续达到95\%，另有3条虽保持达标但未满足纠偏增益要求。两类合计48条，占峰值达标80条的\(48/80=60\%\)。严格正例要求末10步持续达标、相对同状态ACT至少增加1个百分点、相对起点至少增加0.5个百分点，并满足推进接触条件。
+表~\ref{tab:audit}统计全部 264 条短推分支的标签审计组成。\record{7}
+
+\begin{table}[H]
+    \centering\small
+    \caption{标签审计的样本组成与分母}\label{tab:audit}
+    \begin{tabularx}{\textwidth}{@{}LC@{}}
+        \toprule
+        \textbf{记录项目} & \textbf{数量或比例} \\
+        \midrule
+        短推分支总数 & 264 \\
+        曾达到95\%覆盖率 & 80 \\
+        末段未保持（transient95） & 45 \\
+        纠偏增益不足（insufficient\_correction） & 3 \\
+        隔离的可疑正例 & 48 \\
+        占峰值达标分支比例 & 48/80 = 60\% \\
+        保留的严格正例 / 明确负例 & 32 / 184 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{清洗对照的样本量与终态结果}
+清洗实验固定50k ACT++策略和纠偏候选，仅训练小型路径选择器。几何排序、未清洗标签、清洗标签三组各在同一30个开发初态上运行，合计运行 90 条闭环轨迹；配对比较的样本量为30个初态。选择器沿用同一MLP、初始化种子1947、250次全批量AdamW更新、学习率0.003与权重衰减0.01。
+三组使用 762000--762029 的初态和 300 步预算。结果见表~\ref{tab:cleaning}。\record{7}
+
+\begin{table}[H]
+    \centering\small
+    \caption{标签清洗开发集：每组30个相同初态}\label{tab:cleaning}
+    \begin{tabularx}{\textwidth}{@{}p{5.0cm}*{4}{C}@{}}
+        \toprule
+        \textbf{方法} & \textbf{\(H_{.90}\)} & \textbf{\(F_{.90}\)} & \textbf{\(H_{.95}\)} & \textbf{\(F_{.95}\)} \\
+        \midrule
+        几何排序 & 27/30 & 27/30 & 20/30 & 18/30 \\
+        未清洗标签选择器 & 27/30 & 27/30 & 22/30 & 20/30 \\
+        清洗标签选择器 & 27/30 & 26/30 & 23/30 & 21/30 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+清洗组相对未清洗组的终态95有2局改善、1局退化，净增加1/30，即3.3个百分点；配对自助法（bootstrap）95\% 置信区间为 $-6.7$ 至 $+13.3$ 个百分点。终态90则由27/30变为26/30。该轮开发集验证未达到模型替换标准，因此未纳入最终主线方案。\record{7}
+
+
+\clearpage
+\tightsection{实验数据与复现材料索引}\label{app:sources}
+表~\ref{tab:record-map}列出正文各实验结论与提交包内代码、配置、数据划分及实测记录材料的对应关系，正文中的\record{1}--\record{10}上标均可据此在对应目录核验。
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-7.4cm-4\tabcolsep\relax}@{}}
+\caption{主要实验结果与提交包内材料对应索引}\label{tab:record-map}\\
+\toprule\textbf{编号}&\textbf{提交包内目录或文件}&\textbf{对应实验内容与数据范围}\\\midrule
+\endfirsthead
+\toprule\textbf{编号}&\textbf{提交包内目录或文件}&\textbf{对应实验内容与数据范围}\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+R1 & \path{code/task4_eval/PROTOCOL.md}、\path{code/task4_eval/results/2026-11-15/}、\path{code/task3_act/results/} & Lift 60 初态五种子逐回合与逐种子 CSV 统计，以及 valid20 执行长度消融结果。\\
+R2 & \path{code/task3_act/configs/lift_act.json}、\path{code/task3_act/splits/}、\path{code/task3_act/src/} & Lift ACT 9/7 维接口、20/50 子集划分、归一化、掩码、L1+KL 损失与 \(z=0\) 推理实现。\\
+R3 & \path{code/task5_pusht/docs/}、\path{code/task5_pusht/evidence/} & ACT/ACT++ 25k/50k 评测证据、保持监督配置、底层伺服诊断与基准种子摘要。\\
+R4 & \path{code/task5_pusht/routeA/checkpoints/}、\path{code/task5_pusht/routeA/evidence/} & Route A v3（82k）网络与归一化配置、开发集选模记录及 2D 50 / Panda 20 / Panda 100 评测证据。\\
+R5 & \path{code/task5_pusht/source/}、\path{code/task5_pusht/routeA/src/}、\path{code/task5_pusht/routeA/scripts/} & Panda 推 T 仿真底座、连续保持窗口计算、双视角观测构造与闭环评测实现。\\
+R6 & \path{code/task4_eval/advanced/}、\path{code/task4_eval/advanced/results/2026-12-01/} & 双臂三物体扩展抓取脚本及 30 初态配对实验完整结果。\\
+R7 & \path{code/task5_pusht/extension/cleaning/results/2026-11-30/} & 264 条短推分支标签审计与 30 初态清洗开发对照结果。\\
+R8 & \path{code/task5_pusht/extension/stall/results/2026-11-30/} & Panda 100 初态下 50k 基线与状态规则（guard、continuation）配对对照结果。\\
+R9 & \path{code/weights/}、\path{code/environment/verified-example/} & 主要模型权重、SHA-256 校验清单与环境闭环验证示例。\\
+R10 & \path{figures/}、\path{videos/} & 报告插图与各任务代表性闭环演示视频。\\
+\end{longtable}
+\normalsize
+
+
+\end{document}

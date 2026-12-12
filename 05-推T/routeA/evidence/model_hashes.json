@@ -1,0 +1,9 @@
+{
+  "act_dualview_routeA_v3_82k_seed33": {
+    "path": "checkpoints/act_dualview_routeA_v3_82k_seed33/best.pt",
+    "step": 82000,
+    "seed": 33,
+    "bytes": 266435386,
+    "sha256": "6e82f8c96862f6596002e20b66612a4767acffe3a1f2aaaf4835a18193ca0b55"
+  }
+}

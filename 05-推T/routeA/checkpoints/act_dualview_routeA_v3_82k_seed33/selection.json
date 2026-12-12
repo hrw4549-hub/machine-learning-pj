@@ -1,0 +1,152 @@
+{
+  "best_step": 82000,
+  "candidates": [
+    {
+      "step": 60000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 19,
+        "hold95_successes": 17,
+        "final_hold90_successes": 19,
+        "final_hold95_successes": 17,
+        "ever_gt87_successes": 19,
+        "mean_max_coverage": 0.938653766307475,
+        "mean_final_coverage": 0.936233633665325,
+        "mean_completion_steps_90": 178.94736842105263,
+        "categories": {
+          "held_at_end": 19,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 1
+        },
+        "elapsed_seconds": 26.776864005999983
+      }
+    },
+    {
+      "step": 64000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 19,
+        "hold95_successes": 19,
+        "final_hold90_successes": 19,
+        "final_hold95_successes": 19,
+        "ever_gt87_successes": 19,
+        "mean_max_coverage": 0.9439306673808054,
+        "mean_final_coverage": 0.9431185507835742,
+        "mean_completion_steps_90": 170.05263157894737,
+        "categories": {
+          "held_at_end": 19,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 1
+        },
+        "elapsed_seconds": 26.017986875000133
+      }
+    },
+    {
+      "step": 68000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 20,
+        "hold95_successes": 17,
+        "final_hold90_successes": 20,
+        "final_hold95_successes": 17,
+        "ever_gt87_successes": 20,
+        "mean_max_coverage": 0.9634059459076931,
+        "mean_final_coverage": 0.9624788220443088,
+        "mean_completion_steps_90": 176.9,
+        "categories": {
+          "held_at_end": 20,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 0
+        },
+        "elapsed_seconds": 27.68434380099984
+      }
+    },
+    {
+      "step": 72000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 19,
+        "hold95_successes": 19,
+        "final_hold90_successes": 19,
+        "final_hold95_successes": 19,
+        "ever_gt87_successes": 19,
+        "mean_max_coverage": 0.9653167686144795,
+        "mean_final_coverage": 0.9636803175690843,
+        "mean_completion_steps_90": 170.57894736842104,
+        "categories": {
+          "held_at_end": 19,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 1
+        },
+        "elapsed_seconds": 27.619597512000155
+      }
+    },
+    {
+      "step": 76000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 19,
+        "hold95_successes": 19,
+        "final_hold90_successes": 19,
+        "final_hold95_successes": 19,
+        "ever_gt87_successes": 19,
+        "mean_max_coverage": 0.9443167087012068,
+        "mean_final_coverage": 0.9228319994488705,
+        "mean_completion_steps_90": 171.47368421052633,
+        "categories": {
+          "held_at_end": 19,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 1
+        },
+        "elapsed_seconds": 27.14245952200008
+      }
+    },
+    {
+      "step": 80000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 20,
+        "hold95_successes": 16,
+        "final_hold90_successes": 18,
+        "final_hold95_successes": 15,
+        "ever_gt87_successes": 20,
+        "mean_max_coverage": 0.9694078505600272,
+        "mean_final_coverage": 0.9639544338862189,
+        "mean_completion_steps_90": 167.25,
+        "categories": {
+          "held_at_end": 18,
+          "held_then_lost": 2,
+          "reached_not_held": 0,
+          "never_reached": 0
+        },
+        "elapsed_seconds": 27.57702867299986
+      }
+    },
+    {
+      "step": 82000,
+      "dev_summary": {
+        "episodes": 20,
+        "hold90_successes": 20,
+        "hold95_successes": 20,
+        "final_hold90_successes": 20,
+        "final_hold95_successes": 20,
+        "ever_gt87_successes": 20,
+        "mean_max_coverage": 0.976658305598421,
+        "mean_final_coverage": 0.9737177029823982,
+        "mean_completion_steps_90": 170.9,
+        "categories": {
+          "held_at_end": 20,
+          "held_then_lost": 0,
+          "reached_not_held": 0,
+          "never_reached": 0
+        },
+        "elapsed_seconds": 27.12760929900014
+      }
+    }
+  ]
+}

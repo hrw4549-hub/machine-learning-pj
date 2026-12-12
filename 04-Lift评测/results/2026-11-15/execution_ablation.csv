@@ -1,0 +1,4 @@
+﻿execution_horizon,episodes,successes,success_rate,success_only_steps,common_success_with_k1,step_difference_vs_k1_common_success
+1,20,20,1.0,59.3,20,0
+5,20,20,1.0,58.2,20,-1.1
+10,20,19,0.95,58.8421052631579,19,-0.42105263157894735

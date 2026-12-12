@@ -1,0 +1,21 @@
+{
+  "policy": "ACT, training seed 33, selected step 25000",
+  "checkpoint_sha256": "2a5a4e50013001e62360d786bf4d9f24a7e7f37d944a9db6459cceef62a9b0a9",
+  "environment": "MuJoCo 3.2.7 and robosuite 1.5.1, Panda with a single spherical pusher",
+  "test_seeds": [
+    753000, 753001, 753002, 753003, 753004, 753005, 753006, 753007, 753008, 753009,
+    753010, 753011, 753012, 753013, 753014, 753015, 753016, 753017, 753018, 753019
+  ],
+  "control": "baseline",
+  "execute_steps": 4,
+  "auto_lift": false,
+  "coverage_threshold": 0.90,
+  "hold_steps": 10,
+  "steps_per_episode": 300,
+  "episodes": 20,
+  "hold90_successes": 4,
+  "final_hold90_successes": 2,
+  "mean_max_coverage": 0.6324759601392443,
+  "mean_final_coverage": 0.46800912071409684,
+  "metric_provenance": "Recalculated from the archived actions and per-step coverage on the fixed test scenes. The threshold does not affect baseline actions."
+}

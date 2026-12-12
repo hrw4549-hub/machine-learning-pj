@@ -1,0 +1,3 @@
+﻿demos,training_seeds,initial_states_per_seed,success_rate_mean,success_rate_sample_sd,success_only_steps_mean_across_seed_means
+20,5,60,0.95,0.03333333333333331,65.60294043521688
+50,5,60,0.95,0.03118047822311616,63.785234971967874

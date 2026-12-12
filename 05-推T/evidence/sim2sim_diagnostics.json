@@ -1,0 +1,56 @@
+{
+  "visual_projection": {
+    "gym_goal_pose": [
+      256.0,
+      256.0,
+      0.7853981633974483
+    ],
+    "robosuite_goal_board": [
+      256.0,
+      256.0,
+      0.7853981633974483
+    ],
+    "orig_proj_pixel_mae": 1.3934678819444444,
+    "aligned_proj_pixel_mae": 1.1269386574074072,
+    "per_seed_orig_mae": [
+      1.3413990162037037,
+      1.4603949652777777,
+      1.3833188657407407,
+      1.414134837962963,
+      1.368091724537037
+    ],
+    "per_seed_aligned_mae": [
+      1.0133825231481481,
+      1.122974537037037,
+      1.1927445023148149,
+      1.1227575231481481,
+      1.1828342013888888
+    ]
+  },
+  "osc_tracking": {
+    "original_20hz_kp280": {
+      "mean_track_err_mm": 9.643631479896557,
+      "max_track_err_mm": 14.294712974656324,
+      "mean_step_response_ratio": 0.5354025162180405,
+      "max_tip_z_dev_mm": 2.016812729497164
+    },
+    "calibrated_50hz_kp900": {
+      "mean_track_err_mm": 2.5458520632771413,
+      "max_track_err_mm": 4.3442001933978105,
+      "mean_step_response_ratio": 0.824131697226934,
+      "max_tip_z_dev_mm": 0.9019693300051923
+    },
+    "calibrated_50hz_kp1000_lead04": {
+      "mean_track_err_mm": 0.6081292991595028,
+      "max_track_err_mm": 1.4965001689738273,
+      "mean_step_response_ratio": 1.045507658090417,
+      "max_tip_z_dev_mm": 0.9880525499234016
+    },
+    "calibrated_50hz_kp1200_lead05": {
+      "mean_track_err_mm": 1.1175629061497885,
+      "max_track_err_mm": 2.1697460899353733,
+      "mean_step_response_ratio": 1.1479719218353144,
+      "max_tip_z_dev_mm": 0.9421816887614787
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "videos": [
+    {
+      "video": "videos/success_demo_7.mp4",
+      "passed": true,
+      "decoded_frames": 56,
+      "expected_frames": 56,
+      "fps": 20.0,
+      "shapes": [
+        [
+          128,
+          256,
+          3
+        ]
+      ]
+    },
+    {
+      "video": "videos/never_crossed_height_threshold_demo_7.mp4",
+      "passed": true,
+      "decoded_frames": 401,
+      "expected_frames": 401,
+      "fps": 20.0,
+      "shapes": [
+        [
+          128,
+          256,
+          3
+        ]
+      ]
+    },
+    {
+      "video": "videos/transient_lift_no_hold_demo_186.mp4",
+      "passed": true,
+      "decoded_frames": 401,
+      "expected_frames": 401,
+      "fps": 20.0,
+      "shapes": [
+        [
+          128,
+          256,
+          3
+        ]
+      ]
+    },
+    {
+      "video": "videos/train50_never_crossed_height_threshold_demo_19.mp4",
+      "passed": true,
+      "decoded_frames": 401,
+      "expected_frames": 401,
+      "fps": 20.0,
+      "shapes": [
+        [
+          128,
+          256,
+          3
+        ]
+      ]
+    },
+    {
+      "video": "videos/ablation_K10_timeout_demo_36.mp4",
+      "passed": true,
+      "decoded_frames": 401,
+      "expected_frames": 401,
+      "fps": 20.0,
+      "shapes": [
+        [
+          128,
+          256,
+          3
+        ]
+      ]
+    }
+  ],
+  "scope": "Every frame decoded in all selected actual closed-loop videos; no additional simulation episodes"
+}

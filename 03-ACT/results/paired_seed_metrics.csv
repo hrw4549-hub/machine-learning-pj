@@ -1,0 +1,16 @@
+﻿method_a,demos_a,method_b,demos_b,seed,evaluation,n_matched_initial_states,success_difference_b_minus_a,mean_step_difference_b_minus_a_common_success_only,shared_training_run,identical_checkpoint,policy_flags_a,policy_flags_b,both_success,a_only_success,b_only_success,both_unsuccessful
+baseline,20,baseline,50,11,newholdout60,60,0.06666666666666667,-0.4074074074074074,False,False,[],[],54,1,5,0
+baseline,20,baseline,100,11,newholdout60,60,0.08333333333333333,-5.5636363636363635,False,False,[],[],55,0,5,0
+baseline,50,baseline,100,11,newholdout60,60,0.016666666666666666,-5.491525423728813,False,False,[],[],59,0,1,0
+baseline,20,baseline,50,22,newholdout60,60,-0.03333333333333333,2.3508771929824563,False,False,[],[],57,2,0,1
+baseline,20,baseline,100,22,newholdout60,60,0.016666666666666666,2.406779661016949,False,False,[],[],59,0,1,0
+baseline,50,baseline,100,22,newholdout60,60,0.05,0.15789473684210525,False,False,[],[],57,0,3,0
+baseline,20,baseline,50,33,newholdout60,60,-0.016666666666666666,-12.070175438596491,False,False,[],[],57,2,1,0
+baseline,20,baseline,100,33,newholdout60,60,0,-9.551724137931034,False,False,[],[],58,1,1,0
+baseline,50,baseline,100,33,newholdout60,60,0.016666666666666666,2.086206896551724,False,False,[],[],58,0,1,1
+baseline,20,baseline,50,44,newholdout60,60,0.03333333333333333,0.96,False,False,[],[],50,4,6,0
+baseline,20,baseline,100,44,newholdout60,60,0.1,-1.1111111111111112,False,False,[],[],54,0,6,0
+baseline,50,baseline,100,44,newholdout60,60,0.06666666666666667,-3.142857142857143,False,False,[],[],56,0,4,0
+baseline,20,baseline,50,55,newholdout60,60,-0.016666666666666666,0.32142857142857145,False,False,[],[],56,2,1,1
+baseline,20,baseline,100,55,newholdout60,60,0.03333333333333333,-3.0344827586206895,False,False,[],[],58,0,2,0
+baseline,50,baseline,100,55,newholdout60,60,0.05,-3.3508771929824563,False,False,[],[],57,0,3,0

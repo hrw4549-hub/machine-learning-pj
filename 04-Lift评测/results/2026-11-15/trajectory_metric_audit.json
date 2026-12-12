@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "jobs": [
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\smoke_valid2_attempt2",
+      "episodes": 2,
+      "successes": 2,
+      "trajectory_steps": 131,
+      "errors": [],
+      "protocol_sha256": "49eb6c0dcc1c4ae8c54ee8183d1d5c38aa7d4b34ca9d6dd97735a32b58ef83b4"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train20_seed11",
+      "episodes": 60,
+      "successes": 56,
+      "trajectory_steps": 5451,
+      "errors": [],
+      "protocol_sha256": "7014636ab18f758e0e126d7c2814bf0f08fc93322f653a76f1e5c80096cacfb5"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train20_seed22",
+      "episodes": 60,
+      "successes": 58,
+      "trajectory_steps": 4488,
+      "errors": [],
+      "protocol_sha256": "ff90df974b09a7296d8b3ca833d2cebea3cc7d43823f039f616e83b2535c9025"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train20_seed33",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 4555,
+      "errors": [],
+      "protocol_sha256": "ef215b1de74bd1fcbd25073d5cfadcfe4c30f81a43ab1ac6b65beb301e68fb5a"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train20_seed44",
+      "episodes": 60,
+      "successes": 54,
+      "trajectory_steps": 5758,
+      "errors": [],
+      "protocol_sha256": "9dae4f386c0cd4b2a59dd69ac8d8b6ed02019414811e14695b5590bd0cdd6cce"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train20_seed55",
+      "episodes": 60,
+      "successes": 58,
+      "trajectory_steps": 4457,
+      "errors": [],
+      "protocol_sha256": "7aae49c89ce140dbe388fdd899de249b053ade9da28ae9ca48eaf7bf3059f906"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train50_seed11",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 4374,
+      "errors": [],
+      "protocol_sha256": "3ba6324d7b6d80e2035eaae841e717f775ea771dda7cfc4bde50cdc894d44b15"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train50_seed22",
+      "episodes": 60,
+      "successes": 57,
+      "trajectory_steps": 4970,
+      "errors": [],
+      "protocol_sha256": "9df8ec6f79c5d7d2e40b544439c1e26a44748250cb2b7571c836eba485aa50a7"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train50_seed33",
+      "episodes": 60,
+      "successes": 58,
+      "trajectory_steps": 4196,
+      "errors": [],
+      "protocol_sha256": "8497c5d13efddb80d52bcb0b244eac5a77ebf90f80e0698887d059e2c82bb0ae"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train50_seed44",
+      "episodes": 60,
+      "successes": 54,
+      "trajectory_steps": 5839,
+      "errors": [],
+      "protocol_sha256": "e29c8ae7c930437129e5b46da1d086bca87861b79915084760c0668122aff3db"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\holdout60_train50_seed55",
+      "episodes": 60,
+      "successes": 57,
+      "trajectory_steps": 4802,
+      "errors": [],
+      "protocol_sha256": "de71b52b2845841db4b70d0fa14e125611bd67709c145125deee5cb89d045176"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\valid20_exec1_seed33",
+      "episodes": 20,
+      "successes": 20,
+      "trajectory_steps": 1186,
+      "errors": [],
+      "protocol_sha256": "288af8d3935cfa9fec2df03399086422d21ebe021adde11421cb7aa35b5597d0"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\valid20_exec5_seed33",
+      "episodes": 20,
+      "successes": 20,
+      "trajectory_steps": 1164,
+      "errors": [],
+      "protocol_sha256": "c3b7151c38b51337293307a77989de7b0a2f74ab6de8783751adee48e3833744"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\valid20_exec10_seed33",
+      "episodes": 20,
+      "successes": 19,
+      "trajectory_steps": 1518,
+      "errors": [],
+      "protocol_sha256": "b3066a37e0d95d97e9b79ae8a17bb3b4004ebc75e64faa7b7b073f99a96c1687"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4-reproduction\\random200_train50_seed33",
+      "episodes": 200,
+      "successes": 200,
+      "trajectory_steps": 12045,
+      "errors": [],
+      "protocol_sha256": "9daead18dfe5a9db6ae8945794520e818fc6a63f383dd50ed6e31749e7f007de"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+-r requirements-train.txt
+# Matches the handed-off v1.5 data and the locally checked simulator.
+mujoco==3.2.7
+robosuite==1.5.1
+mink==0.0.5
+numba==0.60.0
+opencv-python==4.11.0.86
+scipy==1.13.1
+llvmlite==0.43.0
+qpsolvers==4.8.2
+quadprog==0.1.13
+glfw==2.11.0
+PyOpenGL==3.1.10
+etils==1.5.2
+absl-py==2.3.1
+pynput==1.8.2
+termcolor==3.1.0
+pytest==8.3.5
+tqdm==4.67.1

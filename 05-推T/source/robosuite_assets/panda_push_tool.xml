@@ -1,0 +1,22 @@
+<mujoco model="panda_push_tool">
+  <worldbody>
+    <body name="push_tool">
+      <site name="ft_frame" size="0.004" rgba="0 0 0 0"/>
+      <inertial pos="0 0 0.055" mass="0.15" diaginertia="0.0003 0.0003 0.00008"/>
+      <geom name="shaft" type="cylinder" size="0.0075 0.054" pos="0 0 0.054"
+            rgba="0.14 0.17 0.2 1" group="1" contype="0" conaffinity="0"/>
+      <geom name="tip_collision" type="sphere" pos="0 0 0.115" size="0.0134765625"
+            group="0" friction="0.12 0.001 0.0001"/>
+      <geom name="tip_visual" type="sphere" pos="0 0 0.115" size="0.0134765625"
+            rgba="0.19 0.38 0.92 1" group="1" contype="0" conaffinity="0"/>
+      <body name="eef" pos="0 0 0.115">
+        <site name="grip_site" size="0.002" rgba="0 0 0 0"/>
+        <site name="grip_site_cylinder" size="0.002 0.01" type="cylinder" rgba="0 0 0 0"/>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <force name="force_ee" site="ft_frame"/>
+    <torque name="torque_ee" site="ft_frame"/>
+  </sensor>
+</mujoco>

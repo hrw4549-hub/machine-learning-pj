@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "final_protocol_sha256": "328726367ec7d135997e5a2aeb2ca45b5f106b73d00b20136e513a2225248971",
+  "runs": [
+    {
+      "method": "baseline",
+      "demos": 20,
+      "seed": 11,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train20_seed11/step_000600.pt",
+      "checkpoint_sha256": "00fbb796d3816519de937001f8849b756e3baa8232e21a5e80fb37c263b24bc4",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train20_seed11/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train20_seed11",
+      "roles": [
+        "winner"
+      ],
+      "step": 600,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 20,
+      "seed": 22,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train20_seed22/step_000600.pt",
+      "checkpoint_sha256": "8e62a67c80507ffcc91a8bb3a45695a1b3198adc262b8299f222333ac848bd61",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train20_seed22/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train20_seed22",
+      "roles": [
+        "winner"
+      ],
+      "step": 600,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 20,
+      "seed": 33,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train20_seed33/step_010000.pt",
+      "checkpoint_sha256": "0f7f1334f23983c79ade6021a8661e65fc84af7ce5ede2bdde7510de90cb93e1",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train20_seed33/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train20_seed33",
+      "roles": [
+        "winner"
+      ],
+      "step": 10000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 20,
+      "seed": 44,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train20_seed44/step_000600.pt",
+      "checkpoint_sha256": "d69b36a98405c5f068654712283675869e27d6112a0a86f5ae0da57c3b0191cf",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train20_seed44/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train20_seed44",
+      "roles": [
+        "winner"
+      ],
+      "step": 600,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 20,
+      "seed": 55,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train20_seed55/step_006000.pt",
+      "checkpoint_sha256": "85da37f261155806466f72458ca6b7261521f6a9f49c2996c30d78864b42661b",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train20_seed55/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train20_seed55",
+      "roles": [
+        "winner"
+      ],
+      "step": 6000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 50,
+      "seed": 11,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train50_seed11/step_010000.pt",
+      "checkpoint_sha256": "b0235ae116c7ae9663cce88941881841b29fb876237971c6da1ad3db4a74eef6",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train50_seed11/holdout60",
+        "random200": "optimization/final/baseline_train50_seed11/random200"
+      },
+      "training_run": "optimization/replicate/baseline_train50_seed11",
+      "roles": [
+        "winner",
+        "baseline_control"
+      ],
+      "step": 10000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 50,
+      "seed": 22,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train50_seed22/step_006000.pt",
+      "checkpoint_sha256": "cd762834aea80fa95ff6f450ad5f165f267ce0e2df5f40ecdb0ec422c0e83473",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train50_seed22/holdout60",
+        "random200": "optimization/final/baseline_train50_seed22/random200"
+      },
+      "training_run": "optimization/replicate/baseline_train50_seed22",
+      "roles": [
+        "winner",
+        "baseline_control"
+      ],
+      "step": 6000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 50,
+      "seed": 33,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train50_seed33/step_002000.pt",
+      "checkpoint_sha256": "659bee3dfe7549f014feb89249bc7465638ab9c2aabced637874db7af46ff268",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train50_seed33/holdout60",
+        "random200": "optimization/final/baseline_train50_seed33/random200"
+      },
+      "training_run": "optimization/replicate/baseline_train50_seed33",
+      "roles": [
+        "winner",
+        "baseline_control"
+      ],
+      "step": 2000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 50,
+      "seed": 44,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train50_seed44/step_002000.pt",
+      "checkpoint_sha256": "50d52401df10c57d25d8c91d61fbe372cc6c6178af8357e4d7dcd2461cb69392",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train50_seed44/holdout60",
+        "random200": "optimization/final/baseline_train50_seed44/random200"
+      },
+      "training_run": "optimization/replicate/baseline_train50_seed44",
+      "roles": [
+        "winner",
+        "baseline_control"
+      ],
+      "step": 2000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 50,
+      "seed": 55,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train50_seed55/step_010000.pt",
+      "checkpoint_sha256": "7f70fc4e91d5a513583ea5d93bf74472f8bb7a1c02cd4559b535c820000271f0",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train50_seed55/holdout60",
+        "random200": "optimization/final/baseline_train50_seed55/random200"
+      },
+      "training_run": "optimization/replicate/baseline_train50_seed55",
+      "roles": [
+        "winner",
+        "baseline_control"
+      ],
+      "step": 10000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 100,
+      "seed": 11,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train100_seed11/step_010000.pt",
+      "checkpoint_sha256": "bb7ad8eb41023f2c42a63db32993cf1fff63faa8eea0dfb70b130d53a8805e58",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train100_seed11/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train100_seed11",
+      "roles": [
+        "winner"
+      ],
+      "step": 10000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 100,
+      "seed": 22,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train100_seed22/step_006000.pt",
+      "checkpoint_sha256": "f86679e6571f97a3abb931bfc346f04a8c187a0e5d76e8d135266c7502ec52ca",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train100_seed22/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train100_seed22",
+      "roles": [
+        "winner"
+      ],
+      "step": 6000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 100,
+      "seed": 33,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train100_seed33/step_002000.pt",
+      "checkpoint_sha256": "2e5c3926cc24c0732592060d2f132687d5b3271a9f4183489f4b9fb3f5809c03",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train100_seed33/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train100_seed33",
+      "roles": [
+        "winner"
+      ],
+      "step": 2000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 100,
+      "seed": 44,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train100_seed44/step_006000.pt",
+      "checkpoint_sha256": "36b767b2610c4c2e2308c75e67d3c8648c1c9177ed1d191edc3f4b0f67d4095a",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train100_seed44/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train100_seed44",
+      "roles": [
+        "winner"
+      ],
+      "step": 6000,
+      "policy_flags": []
+    },
+    {
+      "method": "baseline",
+      "demos": 100,
+      "seed": 55,
+      "stage": "final",
+      "checkpoint": "optimization/replicate/baseline_train100_seed55/step_002000.pt",
+      "checkpoint_sha256": "77aab77cf9b849f37d9899158ebd26d65d42114946cf6046c29f25b63a98d1f4",
+      "evals": {
+        "newholdout60": "optimization/final/baseline_train100_seed55/holdout60"
+      },
+      "training_run": "optimization/replicate/baseline_train100_seed55",
+      "roles": [
+        "winner"
+      ],
+      "step": 2000,
+      "policy_flags": []
+    }
+  ]
+}

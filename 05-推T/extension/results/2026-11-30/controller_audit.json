@@ -1,0 +1,670 @@
+{
+  "baseline_trajectory_exact_matches": 30,
+  "adaptive_switch_scenes": 25,
+  "cap_scenes": {
+    "fixed4_cap": 25,
+    "fixed1_cap": 11,
+    "adaptive_cap": 25
+  },
+  "settle_active_scenes": 11,
+  "settle_cycles": [
+    {
+      "seed": 754000,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754005,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754010,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754015,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754020,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754025,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754001,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754006,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754011,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754016,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754021,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754026,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754002,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754007,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754012,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754017,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754022,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754027,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754003,
+      "entries": 1,
+      "exits": 1
+    },
+    {
+      "seed": 754008,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754013,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754018,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754023,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754028,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754004,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754009,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754014,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754019,
+      "entries": 1,
+      "exits": 0
+    },
+    {
+      "seed": 754024,
+      "entries": 0,
+      "exits": 0
+    },
+    {
+      "seed": 754029,
+      "entries": 0,
+      "exits": 0
+    }
+  ],
+  "treatment_prefix_matches": 30,
+  "all_controls_verified": true,
+  "confirmation": {
+    "initial_states_and_prefixes_verified": 100,
+    "settle_active_scenes": 38,
+    "settle_cycles": [
+      {
+        "seed": 755000,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755008,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755016,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755024,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755032,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755040,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755048,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755056,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755064,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755072,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755080,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755088,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755096,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755001,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755009,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755017,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755025,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755033,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755041,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755049,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755057,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755065,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755073,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755081,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755089,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755097,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755002,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755010,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755018,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755026,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755034,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755042,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755050,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755058,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755066,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755074,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755082,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755090,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755098,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755003,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755011,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755019,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755027,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755035,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755043,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755051,
+        "entries": 1,
+        "exits": 1
+      },
+      {
+        "seed": 755059,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755067,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755075,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755083,
+        "entries": 2,
+        "exits": 1
+      },
+      {
+        "seed": 755091,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755099,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755004,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755012,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755020,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755028,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755036,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755044,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755052,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755060,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755068,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755076,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755084,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755092,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755005,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755013,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755021,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755029,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755037,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755045,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755053,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755061,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755069,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755077,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755085,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755093,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755006,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755014,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755022,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755030,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755038,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755046,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755054,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755062,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755070,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755078,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755086,
+        "entries": 1,
+        "exits": 1
+      },
+      {
+        "seed": 755094,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755007,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755015,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755023,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755031,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755039,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755047,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755055,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755063,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755071,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755079,
+        "entries": 0,
+        "exits": 0
+      },
+      {
+        "seed": 755087,
+        "entries": 1,
+        "exits": 0
+      },
+      {
+        "seed": 755095,
+        "entries": 0,
+        "exits": 0
+      }
+    ]
+  }
+}

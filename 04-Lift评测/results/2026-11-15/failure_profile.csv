@@ -1,0 +1,9 @@
+﻿demos,classification,count,denominator,fraction,note
+20,never_crossed_height_threshold,15,300,0.05,Descriptive execution count; same 60 initial states repeated across five training seeds
+20,transient_lift_no_hold,0,300,0.0,Descriptive execution count; same 60 initial states repeated across five training seeds
+20,numerical_or_policy_error,0,300,0.0,Descriptive execution count; same 60 initial states repeated across five training seeds
+20,other_termination,0,300,0.0,Descriptive execution count; same 60 initial states repeated across five training seeds
+50,never_crossed_height_threshold,14,300,0.04666666666666667,Descriptive execution count; same 60 initial states repeated across five training seeds
+50,transient_lift_no_hold,1,300,0.0033333333333333335,Descriptive execution count; same 60 initial states repeated across five training seeds
+50,numerical_or_policy_error,0,300,0.0,Descriptive execution count; same 60 initial states repeated across five training seeds
+50,other_termination,0,300,0.0,Descriptive execution count; same 60 initial states repeated across five training seeds

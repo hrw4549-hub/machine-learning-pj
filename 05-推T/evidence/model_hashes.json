@@ -1,0 +1,24 @@
+﻿{
+    "act_plus_v2_hold960_25k_seed11":  {
+                                           "bytes":  175804558,
+                                           "sha256":  "06419b9f85bfe9be45de4ce7882ee72efeab9898cbf2e8acab2e0bbe985d66ac"
+                                       },
+    "delivered_seed33_50k_checkpoint":  {
+                                            "path":  "checkpoints/act_plus_v2_hold960_50k_seed33/best.pt",
+                                            "sha256":  "45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb",
+                                            "matches_source_seed33_50k":  true,
+                                            "bytes":  175804686
+                                        },
+    "act_plus_v2_hold960_25k_seed22":  {
+                                           "bytes":  175804558,
+                                           "sha256":  "bab95134995320f36bca15af51262171f1db6de7c5922a61ad87128c55537c67"
+                                       },
+    "act_plus_v2_hold960_25k_seed33":  {
+                                           "bytes":  175804558,
+                                           "sha256":  "dd7d2cbdb871ed5b1ee2f81374767d4e70eed9970c75cce049109fd43c5faa11"
+                                       },
+    "act_plus_v2_hold960_50k_seed33":  {
+                                           "bytes":  175804686,
+                                           "sha256":  "45b9d1d4e95681460aff3f4f5346c9c8034168f02b0f31dcbe7dd888cf5635fb"
+                                       }
+}

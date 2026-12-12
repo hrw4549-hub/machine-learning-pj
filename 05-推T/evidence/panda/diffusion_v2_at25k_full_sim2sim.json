@@ -1,0 +1,25 @@
+{
+  "episodes": 20,
+  "hold90_successes": 12,
+  "hold95_successes": 4,
+  "final_hold90_successes": 11,
+  "final_hold95_successes": 2,
+  "ever_gt87_successes": 18,
+  "mean_max_coverage": 0.8917086127531171,
+  "mean_final_coverage": 0.7926021435573208,
+  "mean_completion_steps_90": 179.58333333333334,
+  "categories": {
+    "held_at_end": 11,
+    "held_then_lost": 1,
+    "reached_not_held": 5,
+    "never_reached": 3
+  },
+  "elapsed_seconds": 194.025366889,
+  "mean_track_err_mm": 2.503009013713081,
+  "proj_mode": "aligned",
+  "servo_mode": "calibrated",
+  "policy_type": "diffusion",
+  "checkpoint": "/mnt/project/PJ7_Task5_Improved/runs/diffusion_v2_50k_seed11/step_025000.pt",
+  "temporal_ensemble": false,
+  "exec_steps": 8
+}

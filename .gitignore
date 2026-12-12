@@ -227,6 +227,9 @@ __marimo__/
 *.gif
 **/runs/
 **/checkpoints/
+!05-推T/routeA/checkpoints/
+!05-推T/routeA/checkpoints/**
+05-推T/routeA/checkpoints/**/*.pt
 **/outputs/
 **/logs/
 *.zip

@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "file_count": 1795,
+  "file_errors": [],
+  "archived_evaluations": [
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train20_seed11\\holdout60",
+      "episodes": 60,
+      "successes": 55,
+      "trajectory_steps": 5741,
+      "errors": [],
+      "protocol_sha256": "c4d042860a84603ae3b015bd9bc837b7d5c214293a030e8a5e212b1f98a832eb"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train20_seed22\\holdout60",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 4151,
+      "errors": [],
+      "protocol_sha256": "2428a7eb36d02b24a3cc46202d82a62d767e60ccc1866435c5b2f4c320f22e8d"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train20_seed33\\holdout60",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 4553,
+      "errors": [],
+      "protocol_sha256": "7978322405acb165b7448f7c1bad2cbedd585adb7a9e412cffe3f450ea82a278"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train20_seed44\\holdout60",
+      "episodes": 60,
+      "successes": 54,
+      "trajectory_steps": 5754,
+      "errors": [],
+      "protocol_sha256": "6d5bbb69a22248ba002ff76745da4d7af966c6b67f6a0e615aa29ccf491f1415"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train20_seed55\\holdout60",
+      "episodes": 60,
+      "successes": 58,
+      "trajectory_steps": 4457,
+      "errors": [],
+      "protocol_sha256": "83985769f14888424d5ac1d0187d8532f17be720c45f149961f748a57ce28c13"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed11\\holdout60",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 4442,
+      "errors": [],
+      "protocol_sha256": "4a3964a732f1c85e3b9a934a8f07b4296a9027863bfa1aeedb08f3e51a6ff0a5"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed11\\random200",
+      "episodes": 200,
+      "successes": 195,
+      "trajectory_steps": 14632,
+      "errors": [],
+      "protocol_sha256": "c11ce155b4827d286aca46ab737ba5bf37fab701a8d67969cb06204b9b27c959"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed22\\holdout60",
+      "episodes": 60,
+      "successes": 57,
+      "trajectory_steps": 4970,
+      "errors": [],
+      "protocol_sha256": "5cfc47688dd5ee2085c0dd34d4263d860d9679190d0f8449808c58bedb5febb0"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed22\\random200",
+      "episodes": 200,
+      "successes": 192,
+      "trajectory_steps": 16082,
+      "errors": [],
+      "protocol_sha256": "f701cc59524fee85a9c4427de01fd653ba9fd3f36246424aa06ebb0f7f93cb94"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed33\\holdout60",
+      "episodes": 60,
+      "successes": 58,
+      "trajectory_steps": 4199,
+      "errors": [],
+      "protocol_sha256": "ba4dc3652e0b11b94120d850c99c0d6a4b3384410c736f8870edfb86f1439f1b"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed33\\random200",
+      "episodes": 200,
+      "successes": 200,
+      "trajectory_steps": 12055,
+      "errors": [],
+      "protocol_sha256": "09ba54b84db5e4e38c05c4b89302d0793ab8d241787d96118eff161c30743cb7"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed44\\holdout60",
+      "episodes": 60,
+      "successes": 56,
+      "trajectory_steps": 5223,
+      "errors": [],
+      "protocol_sha256": "7b3558354658c2d3b6fd2c7f99de3012d24c75dbce9ef80f6f77c282a60b86b3"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed44\\random200",
+      "episodes": 200,
+      "successes": 181,
+      "trajectory_steps": 19556,
+      "errors": [],
+      "protocol_sha256": "fa8f7061e7e7546fcfc8772d13825d3e70465e4012753b815f58489360055005"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed55\\holdout60",
+      "episodes": 60,
+      "successes": 57,
+      "trajectory_steps": 4807,
+      "errors": [],
+      "protocol_sha256": "ef1eba7d28042c89da255b07122dc7255bffb8024960da6c331fd429f6af1ae9"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train50_seed55\\random200",
+      "episodes": 200,
+      "successes": 196,
+      "trajectory_steps": 13966,
+      "errors": [],
+      "protocol_sha256": "f69ad15a7e91d26645d96c0091c26830166574684aa1e94b6924eeb77a399c6c"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train100_seed11\\holdout60",
+      "episodes": 60,
+      "successes": 60,
+      "trajectory_steps": 3778,
+      "errors": [],
+      "protocol_sha256": "d7e612d2e5658c7cc55bb207c156afbc183ae137c4b1e669592c16a7a96f9933"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train100_seed22\\holdout60",
+      "episodes": 60,
+      "successes": 60,
+      "trajectory_steps": 3962,
+      "errors": [],
+      "protocol_sha256": "eb9d956fadb511a1d1e09552aa02eba00869ec9830394f7d6694e218c08f46dc"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train100_seed33\\holdout60",
+      "episodes": 60,
+      "successes": 59,
+      "trajectory_steps": 3977,
+      "errors": [],
+      "protocol_sha256": "ec7f6b08779af447e66f7cb89f6240fa9c4123774518a3f86dc6666ead148119"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train100_seed44\\holdout60",
+      "episodes": 60,
+      "successes": 60,
+      "trajectory_steps": 3695,
+      "errors": [],
+      "protocol_sha256": "651f8b20c912d3841a04e4b7de08f2d1c4de3f448295b7a8308c0d4d7fda91ec"
+    },
+    {
+      "directory": "C:\\Users\\hp\\Documents\\Codex\\2026-11-02\\1-mujoco-robosuite-robodojo-2-lift\\work\\task4_received\\pj7_task3\\optimization\\final\\baseline_train100_seed55\\holdout60",
+      "episodes": 60,
+      "successes": 60,
+      "trajectory_steps": 3606,
+      "errors": [],
+      "protocol_sha256": "413e28327aec7c89f40c8731fd4926278408a7c3c81f5dcd78010847e81ef25a"
+    }
+  ],
+  "archived_episode_count": 1900,
+  "split_counts": {
+    "train_20": 20,
+    "train_50": 50,
+    "train_100": 100,
+    "valid": 20,
+    "test": 60,
+    "old_test": 20
+  },
+  "split_overlap": {
+    "train_100__valid": [],
+    "train_100__test": [],
+    "valid__test": []
+  },
+  "nested_20_50_100": true,
+  "scope": "Independent file/trajectory/metric audit; not new simulation rollouts"
+}

@@ -1,0 +1,13 @@
+# Install the CUDA pair first with scripts/setup.ps1 (official cu126 index).
+# These pins describe the measured Windows/Python 3.9 training runtime.
+torch==2.6.0+cu126
+torchvision==0.21.0+cu126
+numpy==1.26.4
+h5py==3.12.1
+PyYAML==6.0.2
+einops==0.8.1
+matplotlib==3.5.1
+ipython==8.18.1
+pillow==11.2.1
+packaging==25.0
+typing-extensions==4.12.2

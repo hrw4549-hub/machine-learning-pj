@@ -1,0 +1,25 @@
+{
+  "episodes": 100,
+  "hold90_successes": 93,
+  "hold95_successes": 79,
+  "final_hold90_successes": 85,
+  "final_hold95_successes": 74,
+  "ever_gt87_successes": 94,
+  "mean_max_coverage": 0.9302671373263164,
+  "mean_final_coverage": 0.9023305491664402,
+  "mean_completion_steps_90": 144.1290322580645,
+  "categories": {
+    "held_at_end": 85,
+    "held_then_lost": 8,
+    "reached_not_held": 1,
+    "never_reached": 6
+  },
+  "elapsed_seconds": 607.184538174,
+  "mean_track_err_mm": 1.3460134344045336,
+  "proj_mode": "aligned",
+  "servo_mode": "calibrated",
+  "policy_type": "act_plus",
+  "checkpoint": "/mnt/project/PJ7_Task5_Improved/runs/act_dualview_routeA_v3_seed33/step_082000.pt",
+  "temporal_ensemble": false,
+  "exec_steps": 4
+}

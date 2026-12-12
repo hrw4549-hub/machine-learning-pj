@@ -1,0 +1,26 @@
+{
+  "training_seeds": [
+    11,
+    22,
+    33
+  ],
+  "episodes_per_seed": 50,
+  "hold90_successes": {
+    "mean_rate": 0.64,
+    "sample_std_rate": 0.07211102550927978,
+    "individual_rates": [
+      0.62,
+      0.58,
+      0.72
+    ]
+  },
+  "hold95_successes": {
+    "mean_rate": 0.4066666666666667,
+    "sample_std_rate": 0.0832666399786453,
+    "individual_rates": [
+      0.34,
+      0.38,
+      0.5
+    ]
+  }
+}

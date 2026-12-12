@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import pathlib
 import shutil
 import sys
@@ -208,6 +209,32 @@ def safe_extract(zip_path: pathlib.Path, out_dir: pathlib.Path) -> None:
         zf.extractall(base)
 
 
+def link_or_copy(src: pathlib.Path, dst: pathlib.Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        return
+    try:
+        os.link(src, dst)  # avoid duplicating the 146 MB dataset on disk
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def sync_lift_inputs() -> None:
+    """Make the Lift data and splits visible at the paths expected by 03-ACT/configs/lift_act.json."""
+    act = REPO_ROOT / "03-ACT"
+    inputs = act / "inputs" / "lift_data"
+    splits = act / "splits"
+    if splits.is_dir():
+        for f in sorted(splits.iterdir()):
+            if f.is_file():
+                link_or_copy(f, inputs / "splits" / f.name)
+    for rel in ("data/processed/lift_ph_image128_90demos.hdf5", "data/raw/low_dim_v15.hdf5"):
+        src = REPO_ROOT / "02-Lift数据" / rel
+        if src.is_file():
+            link_or_copy(src, inputs / rel)
+    print("[SYNC] Lift data and splits ready under 03-ACT/inputs/lift_data/")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Download and extract PJ7 datasets from GitHub Release v1.0-datasets."
@@ -299,6 +326,9 @@ def main() -> int:
 
     if args.cache_dir.exists() and not any(args.cache_dir.iterdir()):
         shutil.rmtree(args.cache_dir)
+
+    if any(item["group"] == "lift" for item in selected):
+        sync_lift_inputs()
 
     print("All requested datasets are ready.")
     return 0
